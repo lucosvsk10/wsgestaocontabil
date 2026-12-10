@@ -250,6 +250,40 @@ for (const route of ['/home-preview', '/nova-home']) {
   await writeRoute(route, previewHtml);
 }
 
+const escalaCanonical = `${site}/escala-5x2`;
+const escalaTitle = 'Gerador de escala 5x2 grátis | WS Gestão Contábil';
+const escalaDescription = 'Monte a escala 5x2 da sua empresa em 1 minuto: 2 folgas por semana, até 42h, rodízio de domingo e diagnóstico dos riscos. Grátis.';
+const escalaStaticContent = `<main style="max-width:1050px;margin:70px auto;padding:24px;color:#f5f0e3;font-family:Arial,sans-serif"><nav><a href="/">Início</a> · <a href="/simulacoes">Simulações</a></nav><h1>Escala 5x2 pronta em 1 minuto</h1><p>${escapeHtml(escalaDescription)}</p><ul><li>2 folgas remuneradas por semana</li><li>Jornada máxima de 42 horas</li><li>Rodízio de domingo e cobertura de abertura e fechamento</li></ul><p><a href="https://wa.me/5582999324884">Peça o diagnóstico da WS</a></p></main>`;
+let escalaHtml = applyMetadata(template, { title: escalaTitle, description: escalaDescription, canonical: escalaCanonical });
+escalaHtml = addStructuredData(escalaHtml, {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    {
+      '@type': 'WebApplication',
+      '@id': `${escalaCanonical}/#app`,
+      name: 'Gerador de escala 5x2 WS',
+      url: escalaCanonical,
+      description: escalaDescription,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      inLanguage: 'pt-BR',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+      publisher: { '@id': organizationId },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Gerador de escala 5x2', item: escalaCanonical },
+      ],
+    },
+  ],
+});
+escalaHtml = escalaHtml.replace('<div id="root"></div>', () => `<div id="root">${escalaStaticContent}</div>`);
+await writeRoute('/escala-5x2', escalaHtml);
+
 await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /app/\nDisallow: /client/\nDisallow: /dashboard\nDisallow: /checkout/\n\nSitemap: ${site}/sitemap.xml\n`);
-const sitemapUrls = ['/', '/emissor-fiscal', '/guias', ...guides.map((guide) => `/guias/${guide.slug}`)];
+const sitemapUrls = ['/', '/escala-5x2', '/emissor-fiscal', '/guias', ...guides.map((guide) => `/guias/${guide.slug}`)];
 await writeFile(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((route) => `  <url>\n    <loc>${site}${route}</loc>\n    <lastmod>${buildDate}</lastmod>\n  </url>`).join('\n')}\n</urlset>\n`);
