@@ -252,7 +252,7 @@ for (const route of ['/home-preview', '/nova-home']) {
 
 const escalaCanonical = `${site}/escala-5x2`;
 const escalaTitle = 'Gerador de escala 5x2 grátis | WS Gestão Contábil';
-const escalaDescription = 'Monte a escala 5x2 da sua empresa em 1 minuto: 2 folgas por semana, até 42h, rodízio de domingo e diagnóstico dos riscos. Grátis.';
+const escalaDescription = 'Monte a escala 5x2 da sua empresa: 2 folgas por semana, até 42h, folgas por função e documento pronto para imprimir e assinar. Grátis.';
 const escalaStaticContent = `<main style="max-width:1050px;margin:70px auto;padding:24px;color:#f5f0e3;font-family:Arial,sans-serif"><nav><a href="/">Início</a> · <a href="/simulacoes">Simulações</a></nav><h1>Escala 5x2 pronta em 1 minuto</h1><p>${escapeHtml(escalaDescription)}</p><ul><li>2 folgas remuneradas por semana</li><li>Jornada máxima de 42 horas</li><li>Rodízio de domingo e cobertura de abertura e fechamento</li></ul><p><a href="https://wa.me/5582999324884">Peça o diagnóstico da WS</a></p></main>`;
 let escalaHtml = applyMetadata(template, { title: escalaTitle, description: escalaDescription, canonical: escalaCanonical });
 escalaHtml = addStructuredData(escalaHtml, {
