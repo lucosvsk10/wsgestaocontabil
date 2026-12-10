@@ -38,6 +38,7 @@ import HomePreview from './pages/HomePreview';
 import BusinessGuidePage from './pages/BusinessGuidePage';
 import BusinessGuidesIndexPage from './pages/BusinessGuidesIndexPage';
 import SimulationsHubPage from './pages/SimulationsHubPage';
+import EscalaGeneratorPage from './pages/EscalaGeneratorPage';
 import FiscalExtractorApp from './pages/FiscalExtractorApp';
 import ProductChooser from './pages/ProductChooser';
 import BillingOnboardingPage, { LegacyBillingRedirect } from './pages/BillingOnboardingPage';
@@ -123,6 +124,8 @@ const AppRoutes = () => (
     <Route path="/emissor-fiscal" element={<Navigate to="/" replace />} />
     <Route path="/extrator-fiscal" element={<Navigate to="/" replace />} />
     <Route path="/simulacoes" element={<SimulationsHubPage />} />
+    <Route path="/escala-5x2" element={<EscalaGeneratorPage />} />
+    <Route path="/gerador-de-escala" element={<Navigate to="/escala-5x2" replace />} />
     <Route path="/extrator-preview" element={<Navigate to="/" replace />} />
     <Route path="/emissor-preview" element={<Navigate to="/" replace />} />
     <Route path="/" element={<HomePreview />} />
