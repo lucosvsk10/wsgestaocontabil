@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, UserRound, X } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -19,10 +19,43 @@ const LINKS = [
 ];
 
 /** Barra de navegação do site público. Na home os links rolam a página; fora dela voltam para a home. */
-export default function SiteNavbar({ naHome = false, ativo, faixa = false }: { naHome?: boolean; ativo?: string; faixa?: boolean }) {
+export default function SiteNavbar({ naHome = false, ativo, faixa = false, autoOcultar = false }: { naHome?: boolean; ativo?: string; faixa?: boolean; autoOcultar?: boolean }) {
   const { user } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [mostrarFaixa, setMostrarFaixa] = useState(() => faixa && !faixaFechada());
+  const [oculta, setOculta] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const menuAbertoRef = useRef(false);
+  menuAbertoRef.current = menuOpen;
+
+  // Navbar que se esconde sozinha: some depois de alguns segundos, volta quando a pessoa rola para cima
+  // (ou leva o mouse ao topo) e some de novo.
+  useEffect(() => {
+    if (!autoOcultar) return;
+    let timer = 0;
+    let ultimoY = window.scrollY;
+    const agendar = (ms = 2600) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const foco = navRef.current?.contains(document.activeElement);
+        if (menuAbertoRef.current || foco) { agendar(); return; }
+        setOculta(true);
+      }, ms);
+    };
+    const mostrar = () => { setOculta(false); agendar(); };
+    const aoRolar = () => {
+      const y = window.scrollY;
+      if (y < ultimoY - 6) mostrar();
+      else if (y > ultimoY + 6) { window.clearTimeout(timer); if (!menuAbertoRef.current) setOculta(true); }
+      ultimoY = y;
+    };
+    const aoMover = (e: MouseEvent) => { if (e.clientY < 90) mostrar(); };
+    agendar(3200);
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    window.addEventListener('mousemove', aoMover, { passive: true });
+    return () => { window.clearTimeout(timer); window.removeEventListener('scroll', aoRolar); window.removeEventListener('mousemove', aoMover); };
+  }, [autoOcultar]);
+
   const fecharFaixa = () => {
     setMostrarFaixa(false);
     try { window.localStorage.setItem(FAIXA_CHAVE, '1'); } catch { /* sem armazenamento: só fecha nesta visita */ }
@@ -46,7 +79,12 @@ export default function SiteNavbar({ naHome = false, ativo, faixa = false }: { n
         </button>
       </div>
     )}
-    <header className={`preview-navbar-wrap${mostrarFaixa ? ' com-faixa' : ''}`}>
+    <header
+      ref={navRef}
+      className={`preview-navbar-wrap${mostrarFaixa ? ' com-faixa' : ''}${autoOcultar ? ' ws-nav-auto' : ''}${oculta && !menuOpen ? ' is-oculta' : ''}`}
+      onMouseEnter={() => autoOcultar && setOculta(false)}
+      onFocusCapture={() => autoOcultar && setOculta(false)}
+    >
       <nav className="preview-navbar" aria-label="Navegação principal">
         {naHome ? (
           <a className="preview-brand" href="#inicio" aria-label="WS Gestão Contábil — início">

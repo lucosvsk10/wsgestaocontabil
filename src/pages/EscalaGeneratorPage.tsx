@@ -591,10 +591,11 @@ export default function EscalaGeneratorPage() {
   return (
     <div className="home-preview ez-page">
       <div className="ez-noprint">
-        <SiteNavbar ativo="escala" />
+        <SiteNavbar ativo="escala" autoOcultar />
       </div>
 
       <main className="ez-main" onKeyDown={aoTeclar}>
+        <div className="ez-tela">
         <div className="ez-topo ez-noprint" ref={topoRef}>
           <h1 className="ez-sobre">Gerador de escala 5x2 grátis · sem cadastro</h1>
           <ol className="ez-trilha" aria-label="Etapas">
@@ -874,6 +875,8 @@ export default function EscalaGeneratorPage() {
             </div>
           )}
         </section>
+
+        </div>
 
         <section className={`ez-folha${etapa === 4 && verPapel ? '' : ' is-escondida'}`} aria-label="Documento">
           <div className="ez-palco" ref={palcoRef}>
