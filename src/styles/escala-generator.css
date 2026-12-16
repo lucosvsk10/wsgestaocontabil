@@ -42,7 +42,7 @@ html.ez-html, html.ez-html body { overflow-x: clip !important; overflow-y: visib
 .ez-ajuda-texto { max-width: 640px; margin: 10px 0 0; color: var(--ez-suave); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.45; }
 
 /* Botões */
-.ez-btn { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; border: 1px solid transparent; border-radius: var(--ez-raio); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; transition: filter 0.15s ease, background 0.15s ease, transform 0.15s ease; }
+.ez-btn { display: inline-flex; min-height: 50px; white-space: nowrap; align-items: center; justify-content: center; gap: 10px; padding: 0 24px; border: 1px solid transparent; border-radius: var(--ez-raio); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; transition: filter 0.15s ease, background 0.15s ease, transform 0.15s ease; }
 .ez-btn svg { width: 20px; height: 20px; }
 .ez-btn:active:not(:disabled) { transform: scale(0.98); }
 .ez-btn:disabled { opacity: 0.4; cursor: default; }
@@ -302,7 +302,8 @@ html.ez-html, html.ez-html body { overflow-x: clip !important; overflow-y: visib
   .ez-quadro-cab span { font-size: 11px; }
   .ez-celula { height: 44px; font-size: 0; }
   .ez-celula.is-folga::after { content: 'F'; font-size: 13px; }
-  .ez-navegar .ez-btn.is-grande { flex: 1; }
+  .ez-navegar .ez-btn.is-grande { flex: 1; padding: 0 14px; font-size: 17px; }
+  .ez-navegar .ez-btn.is-linha { padding: 0 16px; }
   .ez-ajuda { bottom: 96px; padding: 12px; border-radius: 50%; }
   .ez-ajuda span { display: none; }
 }
