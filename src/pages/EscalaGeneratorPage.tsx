@@ -12,6 +12,7 @@ import {
   DIAS,
   DIAS_LETRA,
   DIAS_LONGOS,
+  docDaUrl,
   docInicial,
   duracao,
   EscalaDoc,
@@ -316,7 +317,9 @@ function LeadModal({ doc, onClose }: { doc: EscalaDoc; onClose: () => void }) {
 /* ---------- Página ---------- */
 
 export default function EscalaGeneratorPage() {
-  const [doc, setDoc] = useState<EscalaDoc>(docInicial);
+  const [doc, setDoc] = useState<EscalaDoc>(
+    () => (typeof window !== 'undefined' && docDaUrl(window.location.search)) || docInicial(),
+  );
   const [leadAberto, setLeadAberto] = useState(false);
   const [escala, setEscala] = useState(1);
   const [altura, setAltura] = useState(794);

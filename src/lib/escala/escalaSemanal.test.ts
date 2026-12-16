@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   avisos,
   contarFolgas,
+  docDaUrl,
   docInicial,
+  docRapido,
   EscalaDoc,
   jornadaDiaria,
+  linkEscala,
   novoFuncionario,
+  PESSOAS_MAX,
   sugerirFolgas,
   textoFuncionamento,
   textoHorario,
@@ -55,5 +59,30 @@ describe('escala semanal 5x2', () => {
   it('is all clear for the default example', () => {
     const lista = avisos(docInicial());
     expect(lista.some((x) => x.nivel === 'erro')).toBe(false);
+  });
+});
+
+describe('entrada rápida da página inicial', () => {
+  it('monta a escala com o número de pessoas e os dias escolhidos', () => {
+    const doc = docRapido(4, 'seg-sex');
+    expect(doc.funcionarios).toHaveLength(4);
+    expect(doc.diasAbertos).toEqual([true, true, true, true, true, false, false]);
+    doc.funcionarios.forEach((f) => expect(f.folgas.filter(Boolean)).toHaveLength(2));
+  });
+
+  it('em loja aberta todo dia, cada um tem 2 folgas e nenhum dia fica vazio', () => {
+    const doc = docRapido(5, 'todos');
+    doc.funcionarios.forEach((f) => expect(f.folgas.filter(Boolean)).toHaveLength(2));
+    for (let d = 0; d < 7; d++) {
+      expect(doc.funcionarios.some((f) => !f.folgas.at(d))).toBe(true);
+    }
+  });
+
+  it('lê os parâmetros da URL e ignora valores inválidos', () => {
+    expect(docDaUrl('')).toBeNull();
+    expect(docDaUrl('?pessoas=2&abre=todos')?.funcionarios).toHaveLength(2);
+    expect(docDaUrl('?pessoas=99')?.funcionarios).toHaveLength(PESSOAS_MAX);
+    expect(docDaUrl('?abre=xyz&pessoas=abc')).toBeNull();
+    expect(linkEscala(3, 'seg-sab')).toBe('/escala-5x2?pessoas=3&abre=seg-sab');
   });
 });

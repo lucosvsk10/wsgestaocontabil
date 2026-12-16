@@ -270,3 +270,38 @@ export function resumoWhatsapp(doc: EscalaDoc, contato: { nome: string; empresa:
     ...(lista.length ? ['', ...lista.map((a) => `• ${a.texto}`)] : ['', 'Sem alertas na conferência automática.']),
   ].join('\n');
 }
+
+/* ---------- Entrada rápida (seção da página inicial) ---------- */
+
+export type Abertura = 'seg-sex' | 'seg-sab' | 'todos';
+
+export const ABERTURAS: { valor: Abertura; rotulo: string; dias: boolean[] }[] = [
+  { valor: 'seg-sex', rotulo: 'Seg a sex', dias: [true, true, true, true, true, false, false] },
+  { valor: 'seg-sab', rotulo: 'Seg a sáb', dias: [true, true, true, true, true, true, false] },
+  { valor: 'todos', rotulo: 'Todos os dias', dias: [true, true, true, true, true, true, true] },
+];
+
+export const PESSOAS_MIN = 1;
+export const PESSOAS_MAX = 15;
+
+/** Escala inicial a partir do que a pessoa escolheu na página inicial. */
+export function docRapido(pessoas: number, abertura: Abertura): EscalaDoc {
+  const base = docInicial();
+  const n = Math.min(PESSOAS_MAX, Math.max(PESSOAS_MIN, Math.round(pessoas) || 3));
+  const dias = (ABERTURAS.find((a) => a.valor === abertura) ?? ABERTURAS[1]).dias;
+  const funcionarios = Array.from({ length: n }, () => novoFuncionario({}, dias));
+  return sugerirFolgas({ ...base, diasAbertos: [...dias], funcionarios });
+}
+
+/** Lê ?pessoas=3&abre=seg-sab da URL; sem parâmetros válidos, devolve null. */
+export function docDaUrl(search: string): EscalaDoc | null {
+  const p = new URLSearchParams(search);
+  const pessoas = parseInt(p.get('pessoas') || '', 10);
+  const abre = p.get('abre') as Abertura | null;
+  const temAbertura = !!abre && ABERTURAS.some((a) => a.valor === abre);
+  if (Number.isNaN(pessoas) && !temAbertura) return null;
+  return docRapido(Number.isNaN(pessoas) ? 3 : pessoas, temAbertura ? (abre as Abertura) : 'seg-sab');
+}
+
+export const linkEscala = (pessoas: number, abertura: Abertura) =>
+  `/escala-5x2?pessoas=${pessoas}&abre=${abertura}`;
