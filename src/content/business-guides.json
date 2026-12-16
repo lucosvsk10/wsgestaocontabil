@@ -76,6 +76,76 @@
     "sourceLabel": "Emenda Constitucional nº 141/2026 (Planalto)"
   },
   {
+    "slug": "modelos-de-escala-5x2",
+    "eyebrow": "Escala 5x2",
+    "title": "Modelos de escala 5x2 prontos: segunda a sexta, segunda a sábado e todos os dias",
+    "description": "Exemplos de escala 5x2 para copiar: empresa de segunda a sexta, comércio de segunda a sábado e loja aberta todos os dias, com rodízio de domingo e conta de pessoas.",
+    "readingTime": "6 min de leitura",
+    "publishedAt": "2026-12-16",
+    "heroImage": "/assets/guias/modelos-escala-5x2-capa.webp",
+    "heroImageAlt": "Modelos de escala 5x2: semana com cinco dias de trabalho e duas folgas",
+    "contentImage": "/assets/guias/modelos-escala-5x2-quadro.webp",
+    "contentImageAlt": "Escala 5x2 de uma loja aberta todos os dias com sete funcionários e cinco pessoas trabalhando por dia",
+    "ctaTitle": "Monte o seu modelo com os nomes da sua equipe.",
+    "ctaText": "No gerador grátis da WS você escolhe os dias que a empresa abre, o horário e os nomes. As folgas saem distribuídas e o PDF fica pronto para assinar.",
+    "ctaHref": "/escala-5x2?utm_source=guia_modelos&utm_medium=cta",
+    "ctaLabel": "Abrir o gerador grátis",
+    "intro": "Com o fim da escala 6x1, toda empresa precisa garantir duas folgas por semana para cada funcionário e respeitar o limite de 42 horas. Abaixo estão os modelos de escala 5x2 mais usados, com a conta de quantas pessoas ficam trabalhando por dia, para você copiar ou montar no gerador gratuito da WS.",
+    "sections": [
+      {
+        "title": "1. A conta que resolve qualquer escala 5x2",
+        "paragraphs": [
+          "Cada pessoa trabalha 5 dias por semana. Então, para saber quantas pessoas ficam na empresa por dia, multiplique a equipe por 5 e divida pelos dias em que a empresa abre. Uma loja com 7 funcionários aberta os 7 dias tem 5 pessoas por dia (7 × 5 ÷ 7). Uma empresa com 6 funcionários aberta de segunda a sábado também tem 5 por dia (6 × 5 ÷ 6).",
+          "Se o resultado for menor que o mínimo de que você precisa no balcão, a escala só fecha com mais gente, com horários diferentes ou com menos dias de funcionamento."
+        ]
+      },
+      {
+        "title": "2. Modelo segunda a sexta",
+        "paragraphs": [
+          "É o modelo mais simples: todo mundo trabalha de segunda a sexta e folga no sábado e no domingo. Não há rodízio. Para usar as 42 horas, a jornada fica em 8h24 por dia, por exemplo das 08h às 12h e das 13h às 17h24. Quem preferir já se adiantar às 40 horas de 2027 pode trabalhar 8 horas por dia, das 08h às 12h e das 13h às 17h.",
+          "As 8h24 diárias são permitidas até 15/12/2027 por uma decisão liminar do STF, mesmo sem acordo coletivo. Como a decisão é provisória, confirme com o seu contador."
+        ]
+      },
+      {
+        "title": "3. Modelo segunda a sábado (domingo fechado)",
+        "paragraphs": [
+          "Aqui o domingo já é a primeira folga de todos. A segunda folga é um dia da semana, em rodízio: cada pessoa folga num dia diferente, de segunda a sábado. Com 6 funcionários, cada dia útil fica com 5 pessoas e ninguém trabalha mais de 6 dias seguidos.",
+          "Com equipe pequena o rodízio pesa mais: com 3 funcionários, cada dia de segunda a sábado fica com 2 pessoas e meia hora de almoço desencontrada faz diferença. Nesses casos vale combinar a folga no dia de menor movimento."
+        ]
+      },
+      {
+        "title": "4. Modelo todos os dias (loja, mercado, farmácia)",
+        "paragraphs": [
+          "Quem abre os 7 dias precisa de rodízio completo: cada pessoa tem 2 folgas em dias diferentes dos colegas, como no quadro acima, em que 7 funcionários deixam 5 pessoas trabalhando todos os dias.",
+          "O domingo tem regra própria: no comércio, a folga precisa cair no domingo pelo menos uma vez a cada 3 semanas, e nas demais atividades uma vez a cada 4 (Portaria MTE 2.041/2026). Na prática, troque semanalmente quem folga no domingo e guarde uma escala mensal de revezamento."
+        ]
+      },
+      {
+        "title": "5. Erros comuns ao montar a escala",
+        "paragraphs": [
+          "Os erros que mais aparecem são: deixar alguém trabalhar 7 dias seguidos na virada da semana, esquecer o rodízio de domingo, dar as duas folgas e manter a jornada de 44 horas, e mudar a escala sem recalcular a folha com o novo divisor 210.",
+          "Outro erro é não registrar a escala: imprima, peça a assinatura de cada funcionário e deixe uma cópia no mural. O gerador da WS já entrega o documento nesse formato."
+        ]
+      },
+      {
+        "title": "6. Quer que a WS faça por você?",
+        "paragraphs": [
+          "A WS Gestão Contábil monta a escala, confere o domingo, recalcula a folha e ajusta o ponto da sua empresa. Atendemos empresas de Palmeira dos Índios, Major Isidoro e região. Monte a escala no gerador e peça a revisão gratuita no final."
+        ]
+      }
+    ],
+    "checklist": [
+      "Fazer a conta: equipe × 5 ÷ dias abertos = pessoas por dia.",
+      "Escolher o modelo: segunda a sexta, segunda a sábado ou todos os dias.",
+      "Distribuir a segunda folga em rodízio, nunca mais de 6 dias seguidos.",
+      "Organizar o domingo: a cada 3 semanas no comércio, a cada 4 nas demais atividades.",
+      "Conferir 42 horas por semana e recalcular a folha com o divisor 210.",
+      "Imprimir, colher as assinaturas e deixar a escala no mural."
+    ],
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+    "sourceLabel": "Emenda Constitucional nº 141/2026 (Planalto)"
+  },
+  {
     "slug": "como-comecar-um-negocio",
     "eyebrow": "Primeiros passos",
     "title": "Como começar um negócio do zero: um guia prático",
