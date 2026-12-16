@@ -84,6 +84,39 @@ function semRepetidos(lista: PessoaImportada[]): PessoaImportada[] {
  * 1) Procura rótulos ("Nome:", "Funcionário:", "Colaborador:"…) e o cargo logo depois.
  * 2) Sem rótulos, usa as linhas que parecem nome de pessoa.
  */
+/** Nome numa lista colada: aceita só o primeiro nome ("Maria"). */
+export function pareceNomeDeLista(v: string): boolean {
+  const t = limpar(v);
+  if (t.length < 2 || t.length > 70) return false;
+  if (/[0-9@\\:;|_=+*#$%]/.test(t)) return false;
+  const palavras = t.split(' ');
+  if (palavras.length > 6) return false;
+  if (!palavras.every((p) => /^[A-Za-zÀ-ÖØ-öø-ÿ'.-]+$/.test(p))) return false;
+  return !(palavras.length === 1 && NAO_NOME.has(t.toLowerCase()));
+}
+
+/**
+ * Lista colada pela pessoa: um nome por linha, função opcional depois de /, -, ;, ",", :, | ou tab.
+ * Ex.: "Maria/empregada", "João - Caixa", "Ana Lima; Vendedora", "Pedro (repositor)", "1. Bia".
+ */
+export function extrairDeLista(texto: string): PessoaImportada[] {
+  const linhas = String(texto || '').split(/\r?\n/).map(limpar).filter(Boolean);
+  const pessoas = linhas
+    .map((linha) => {
+      let l = linha.replace(/^\s*\d+\s*[.)\-–:]?\s*/, '');
+      let funcao = '';
+      const par = l.match(/^(.*?)\s*\((.+)\)\s*$/);
+      if (par) { l = par[1]; funcao = par[2]; }
+      const partes = l.split(/\s*(?:[/;,|\t:–—]|\s-\s)\s*/);
+      const nome = limpar(partes[0]);
+      if (!funcao && partes.length > 1) funcao = limpar(partes.slice(1).join(' '));
+      return { nome, funcao };
+    })
+    .filter((p) => pareceNomeDeLista(p.nome))
+    .map((p) => ({ nome: nomeProprio(p.nome), funcao: p.funcao && p.funcao.length <= 40 ? nomeProprio(p.funcao) : '' }));
+  return semRepetidos(pessoas);
+}
+
 export function extrairDeTexto(texto: string): PessoaImportada[] {
   const linhas = String(texto || '')
     .split(/\r?\n/)

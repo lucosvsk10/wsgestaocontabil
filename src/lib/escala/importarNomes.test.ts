@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { extrairDeLinhas, extrairDeTexto, nomeProprio, pareceNome } from './importarNomes';
+import { extrairDeLinhas, extrairDeLista, extrairDeTexto, nomeProprio, pareceNome } from './importarNomes';
 
 describe('importar nomes da equipe', () => {
   it('reconhece nomes de pessoa e descarta cabeçalhos', () => {
@@ -48,6 +48,21 @@ describe('importar nomes da equipe', () => {
     expect(extrairDeLinhas(linhas)).toEqual([
       { nome: 'Paulo Henrique Alves', funcao: 'Gerente' },
       { nome: 'Luana Costa', funcao: 'Vendedora' },
+    ]);
+  });
+});
+
+describe('extrairDeLista', () => {
+  it('aceita nome sozinho e função depois de / - ; , ou entre parênteses', () => {
+    const r = extrairDeLista('Maria/empregada\nJoão - Caixa\n3. Ana Lima; Vendedora\nPedro (repositor)\nBia\nCarlos Souza, gerente\nJosé-Maria');
+    expect(r).toEqual([
+      { nome: 'Maria', funcao: 'Empregada' },
+      { nome: 'João', funcao: 'Caixa' },
+      { nome: 'Ana Lima', funcao: 'Vendedora' },
+      { nome: 'Pedro', funcao: 'Repositor' },
+      { nome: 'Bia', funcao: '' },
+      { nome: 'Carlos Souza', funcao: 'Gerente' },
+      { nome: 'José-maria', funcao: '' },
     ]);
   });
 });

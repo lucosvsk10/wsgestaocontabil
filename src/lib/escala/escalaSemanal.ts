@@ -123,9 +123,9 @@ export const docInicial = (): EscalaDoc => {
     vigencia: vig,
     assinatura: 'DIRETORIA',
     funcionarios: [
-      novoFuncionario({ funcao: 'Vendedor(a)' }, dias),
-      novoFuncionario({ funcao: 'Vendedor(a)' }, dias),
-      novoFuncionario({ funcao: 'Caixa' }, dias),
+      novoFuncionario({}, dias),
+      novoFuncionario({}, dias),
+      novoFuncionario({}, dias),
     ],
   };
   return sugerirFolgas(doc);

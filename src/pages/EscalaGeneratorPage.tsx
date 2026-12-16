@@ -13,6 +13,9 @@ import {
   RefreshCw,
   UserRound,
   X,
+  GripVertical,
+  Layers,
+  Printer,
 } from 'lucide-react';
 import PublicSiteFooter from '@/components/public/PublicSiteFooter';
 import SiteNavbar from '@/components/public/SiteNavbar';
@@ -40,10 +43,13 @@ import {
   textoFuncionamento,
   textoHorario,
 } from '@/lib/escala/escalaSemanal';
-import { extrairDeTexto, importarArquivo, PessoaImportada } from '@/lib/escala/importarNomes';
+import { extrairDeLista, importarArquivo, PessoaImportada } from '@/lib/escala/importarNomes';
+import { baixarArquivo, emNavegadorDeApp, gerarPdf } from '@/lib/escala/gerarPdf';
 import { WHATSAPP_AJUDA_ESCALA, WS_INSTAGRAM, whatsappCom } from '@/lib/escala/contato';
 import '../styles/public-content.css';
 import '../styles/escala-generator.css';
+
+const EXEMPLOS_FUNCAO = ['Vendedor(a)', 'Caixa', 'Repositor(a)', 'Atendente', 'Estoquista'];
 
 const PERGUNTAS = [
   {
@@ -182,7 +188,7 @@ function Documento({
         </thead>
         <tbody>
           {grupos.map((g) => (
-            <GrupoLinhas key={g.setor || '_'} setor={g.setor} itens={g.itens} onToggle={onToggle} onFuncionario={onFuncionario} />
+            <GrupoLinhas key={g.setor || '_'} setor={g.setor || (grupos.some((x) => x.setor) ? 'Outros' : '')} itens={g.itens} todos={doc.funcionarios} onToggle={onToggle} onFuncionario={onFuncionario} />
           ))}
         </tbody>
       </table>
@@ -201,7 +207,7 @@ function Documento({
           </div>
         </div>
         <div className="ezdoc-qr">
-          <img src="/assets/qr-escala-5x2.svg" alt="QR code para criar uma escala" />
+          <img src="/assets/qr-escala-5x2.png" alt="QR code para criar uma escala" />
           <span>
             <strong>Crie uma escala como esta, grátis</strong>
             Aponte a câmera do celular
@@ -215,11 +221,13 @@ function Documento({
 function GrupoLinhas({
   setor,
   itens,
+  todos,
   onToggle,
   onFuncionario,
 }: {
   setor: string;
   itens: Funcionario[];
+  todos: Funcionario[];
   onToggle: (id: string, dia: number) => void;
   onFuncionario: (id: string, patch: Partial<Funcionario>) => void;
 }) {
@@ -233,7 +241,7 @@ function GrupoLinhas({
       {itens.map((f) => (
         <tr key={f.id}>
           <td className="ezdoc-col-nome">
-            <input value={f.nome} placeholder="Nome" aria-label="Nome do funcionário" onChange={(e) => onFuncionario(f.id, { nome: e.target.value })} />
+            <input value={f.nome} placeholder={`Pessoa ${todos.indexOf(f) + 1}`} aria-label="Nome do funcionário" onChange={(e) => onFuncionario(f.id, { nome: e.target.value })} />
           </td>
           <td className="ezdoc-col-funcao">
             <input value={f.funcao} placeholder="Função" aria-label="Função" onChange={(e) => onFuncionario(f.id, { funcao: e.target.value })} />
@@ -347,8 +355,8 @@ function Importador({ onAplicar }: { onAplicar: (pessoas: PessoaImportada[]) => 
       </button>
       {colar && (
         <div className="ez-colar">
-          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={5} placeholder={'Um nome por linha. A função pode vir depois do traço:\nMaria da Silva - Caixa\nJoão Pedro Santos - Vendedor'} autoFocus />
-          <button type="button" className="ez-btn is-ouro" onClick={() => receber(extrairDeTexto(texto))} disabled={!texto.trim()}>
+          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={5} placeholder={'Um nome por linha. A função pode vir depois de / ou -\nMaria / Caixa\nJoão Pedro - Vendedor\nAna'} autoFocus />
+          <button type="button" className="ez-btn is-ouro" onClick={() => receber(extrairDeLista(texto))} disabled={!texto.trim()}>
             Ler nomes
           </button>
         </div>
@@ -465,6 +473,11 @@ export default function EscalaGeneratorPage() {
   const [direcao, setDirecao] = useState<'frente' | 'tras'>('frente');
   const [horarioLivre, setHorarioLivre] = useState(false);
   const [verPapel, setVerPapel] = useState(false);
+  const [porSetor, setPorSetor] = useState(false);
+  const [gerandoPdf, setGerandoPdf] = useState(false);
+  const [imagemApp, setImagemApp] = useState<string | null>(null);
+  const [arrastando, setArrastando] = useState<string | null>(null);
+  const listaRef = useRef<HTMLOListElement>(null);
   const [leadAberto, setLeadAberto] = useState(false);
   const [escala, setEscala] = useState(1);
   const [altura, setAltura] = useState(794);
@@ -555,6 +568,64 @@ export default function EscalaGeneratorPage() {
   const alternarDia = (dia: number) => definirDias(doc.diasAbertos.map((o, i) => (i === dia ? !o : o)));
   const aplicarImportados = (pessoas: PessoaImportada[]) =>
     setDoc((d) => sugerirFolgas({ ...d, funcionarios: pessoas.slice(0, 30).map((p) => novoFuncionario({ nome: p.nome, funcao: p.funcao }, d.diasAbertos)) }));
+
+  // PDF gerado no próprio navegador (funciona no celular). No navegador do Instagram o download é
+  // bloqueado: mostramos a imagem da escala para salvar e explicamos como abrir no navegador.
+  const baixarPdf = async () => {
+    const el = papelRef.current?.querySelector<HTMLElement>('.ezdoc');
+    if (!el) return;
+    setGerandoPdf(true);
+    try {
+      const { blob, imagem } = await gerarPdf(el);
+      const base = (doc.empresa || 'empresa').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      if (emNavegadorDeApp()) setImagemApp(imagem);
+      else baixarArquivo(blob, `escala-5x2-${base || 'empresa'}.pdf`);
+    } catch {
+      window.print();
+    } finally {
+      setGerandoPdf(false);
+    }
+  };
+
+  const mover = (de: number, para: number) =>
+    setDoc((d) => {
+      if (para < 0 || para >= d.funcionarios.length || de === para) return d;
+      const lista = [...d.funcionarios];
+      const [item] = lista.splice(de, 1);
+      lista.splice(para, 0, item);
+      return { ...d, funcionarios: lista };
+    });
+  // Arrastar pela alça (mouse ou dedo): troca de lugar quando passa do meio da linha vizinha.
+  const comecarArrastar = (e: React.PointerEvent<HTMLButtonElement>, id: string) => {
+    e.preventDefault();
+    setArrastando(id);
+    const aoMover = (ev: PointerEvent) => {
+      const itens = [...(listaRef.current?.children || [])] as HTMLElement[];
+      setDoc((d) => {
+        const de = d.funcionarios.findIndex((f) => f.id === id);
+        let para = de;
+        itens.forEach((el, k) => {
+          const r = el.getBoundingClientRect();
+          if (ev.clientY > r.top + r.height / 2) para = k;
+        });
+        if (ev.clientY < (itens[0]?.getBoundingClientRect().top ?? 0) + 4) para = 0;
+        if (para === de || para < 0) return d;
+        const lista = [...d.funcionarios];
+        const [item] = lista.splice(de, 1);
+        lista.splice(para, 0, item);
+        return { ...d, funcionarios: lista };
+      });
+    };
+    const soltar = () => {
+      setArrastando(null);
+      window.removeEventListener('pointermove', aoMover);
+      window.removeEventListener('pointerup', soltar);
+      window.removeEventListener('pointercancel', soltar);
+    };
+    window.addEventListener('pointermove', aoMover);
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+  };
 
   const irPara = (alvo: number) => {
     setDirecao(alvo >= etapa ? 'frente' : 'tras');
@@ -746,23 +817,49 @@ export default function EscalaGeneratorPage() {
               </h2>
               <p className="ez-ajuda-texto">Escreva os nomes. A função é opcional. Se tiver a lista pronta, puxe de uma vez:</p>
               <Importador onAplicar={aplicarImportados} />
-              <ol className="ez-nomes">
+              <ol className={`ez-nomes${porSetor ? ' com-setor' : ''}`} ref={listaRef}>
                 {doc.funcionarios.map((f, i) => (
-                  <li key={f.id} style={{ animationDelay: `${i * 40}ms` }}>
+                  <li key={f.id} className={arrastando === f.id ? 'is-arrastando' : undefined} style={{ animationDelay: `${i * 40}ms` }}>
+                    <button
+                      type="button"
+                      className="ez-nomes-arrastar"
+                      aria-label={`Arrastar ${f.nome || `pessoa ${i + 1}`} para mudar a ordem`}
+                      onPointerDown={(e) => comecarArrastar(e, f.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'ArrowUp') { e.preventDefault(); mover(i, i - 1); }
+                        if (e.key === 'ArrowDown') { e.preventDefault(); mover(i, i + 1); }
+                      }}
+                    >
+                      <GripVertical aria-hidden />
+                    </button>
                     <span className="ez-nomes-num" aria-hidden>
                       {iniciais(f.nome, i)}
                     </span>
                     <input data-nome={i} value={f.nome} placeholder={`Nome da pessoa ${i + 1}`} aria-label={`Nome da pessoa ${i + 1}`} onChange={(e) => mudarFunc(f.id, { nome: e.target.value })} autoFocus={i === 0 && !f.nome} />
-                    <input className="ez-nomes-funcao" value={f.funcao} placeholder="Função (opcional)" aria-label={`Função da pessoa ${i + 1}`} onChange={(e) => mudarFunc(f.id, { funcao: e.target.value })} />
+                    <input className="ez-nomes-funcao" value={f.funcao} placeholder={`Ex.: ${EXEMPLOS_FUNCAO[i % EXEMPLOS_FUNCAO.length]} (opcional)`} aria-label={`Função da pessoa ${i + 1}`} onChange={(e) => mudarFunc(f.id, { funcao: e.target.value })} />
+                    {porSetor && (
+                      <input className="ez-nomes-setor" value={f.setor} list="ez-setores" placeholder="Setor · ex.: Loja" aria-label={`Setor da pessoa ${i + 1}`} onChange={(e) => mudarFunc(f.id, { setor: e.target.value })} />
+                    )}
                     <button type="button" aria-label={`Tirar ${f.nome || `pessoa ${i + 1}`}`} onClick={() => setDoc((d) => sugerirFolgas({ ...d, funcionarios: d.funcionarios.filter((x) => x.id !== f.id) }))} disabled={n <= 1}>
                       <X />
                     </button>
                   </li>
                 ))}
               </ol>
-              <button type="button" className="ez-mais" onClick={() => definirPessoas(n + 1)} disabled={n >= PESSOAS_MAX}>
-                <Plus aria-hidden /> Mais uma pessoa
-              </button>
+              <datalist id="ez-setores">
+                {[...new Set(doc.funcionarios.map((f) => f.setor.trim()).filter(Boolean))].map((s) => (
+                  <option key={s} value={s} />
+                ))}
+              </datalist>
+              <div className="ez-mais-linha">
+                <button type="button" className="ez-mais" onClick={() => definirPessoas(n + 1)} disabled={n >= PESSOAS_MAX}>
+                  <Plus aria-hidden /> Mais uma pessoa
+                </button>
+                <button type="button" className={`ez-mais is-setor${porSetor ? ' is-on' : ''}`} onClick={() => { if (porSetor) setDoc((d) => ({ ...d, funcionarios: d.funcionarios.map((f) => ({ ...f, setor: '' })) })); setPorSetor((v) => !v); }} aria-pressed={porSetor}>
+                  <Layers aria-hidden /> {porSetor ? 'Tirar divisão por setor' : 'Dividir por setor'}
+                </button>
+              </div>
+              {porSetor && <p className="ez-dica-setor">Escreva o setor de cada pessoa (Loja, Caixa, Estoque…). No papel, a escala sai separada por setor. Arraste pelo <GripVertical aria-hidden /> para mudar a ordem.</p>}
             </div>
           )}
 
@@ -834,8 +931,8 @@ export default function EscalaGeneratorPage() {
               </div>
 
               <div className="ez-acoes-finais">
-                <button type="button" className="ez-btn is-ouro is-grande" onClick={() => window.print()}>
-                  <Download /> Baixar PDF
+                <button type="button" className="ez-btn is-ouro is-grande" onClick={baixarPdf} disabled={gerandoPdf}>
+                  <Download /> {gerandoPdf ? 'Gerando o PDF…' : 'Baixar PDF'}
                 </button>
                 <button type="button" className="ez-btn is-linha is-grande" onClick={() => setLeadAberto(true)}>
                   <MessageCircle /> Pedir revisão grátis
@@ -847,6 +944,9 @@ export default function EscalaGeneratorPage() {
                 </button>
                 <button type="button" className="ez-texto-btn" onClick={() => setDoc((d) => sugerirFolgas(d))}>
                   <RefreshCw aria-hidden /> Sortear folgas de novo
+                </button>
+                <button type="button" className="ez-texto-btn" onClick={() => window.print()}>
+                  <Printer aria-hidden /> Imprimir
                 </button>
               </div>
             </div>
@@ -925,6 +1025,26 @@ export default function EscalaGeneratorPage() {
       </a>
 
       {leadAberto && <LeadModal doc={doc} onClose={() => setLeadAberto(false)} />}
+      {imagemApp && (
+        <div className="ez-modal-fundo ez-noprint" role="dialog" aria-modal="true" aria-labelledby="ez-app-titulo" onClick={() => setImagemApp(null)}>
+          <div className="ez-modal ez-modal-app" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="ez-modal-fechar" aria-label="Fechar" onClick={() => setImagemApp(null)}>
+              <X />
+            </button>
+            <span className="ez-sobre">SUA ESCALA</span>
+            <h2 id="ez-app-titulo">Toque e segure na imagem para salvar</h2>
+            <p>O navegador do Instagram não deixa baixar PDF. Salve a imagem ou abra no navegador do celular para baixar o PDF.</p>
+            <img src={imagemApp} alt="Escala de trabalho pronta" className="ez-app-imagem" />
+            {/Android/i.test(navigator.userAgent) ? (
+              <a className="ez-btn is-ouro is-cheio" href={`intent://${window.location.host}${window.location.pathname}${window.location.search}#Intent;scheme=https;end`}>
+                Abrir no navegador
+              </a>
+            ) : (
+              <p className="ez-app-dica">Para o PDF: toque nos <strong>três pontinhos (⋯)</strong> lá em cima e depois em <strong>Abrir no navegador</strong>.</p>
+            )}
+          </div>
+        </div>
+      )}
       <div className="ez-noprint">
         <PublicSiteFooter />
       </div>

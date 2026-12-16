@@ -369,3 +369,54 @@ html.ez-html, html.ez-html body { overflow-x: clip !important; overflow-y: visib
 .ez-trilha { max-width: 860px; margin-left: auto; margin-right: auto; }
 .ez-progresso { max-width: 860px; margin-left: auto; margin-right: auto; }
 .ez-topo > .ez-sobre { text-align: center; }
+
+/* Mais respiro entre os elementos de cada etapa */
+.ez-trilha { margin-top: 22px; }
+.ez-progresso { margin-top: 16px; }
+.ez-palco-etapa { margin-top: clamp(34px, 6vh, 64px); }
+.ez-ajuda-texto { margin-top: 14px; }
+.ez-contador-grande { margin-top: clamp(28px, 4.5vh, 44px); }
+.ez-bonecos { margin-top: clamp(18px, 3vh, 28px); }
+.ez-rapidos { margin-top: clamp(18px, 3vh, 28px); gap: 10px; }
+.ez-opcoes { gap: 18px; margin-top: clamp(26px, 4vh, 38px); }
+.ez-dias-grandes { gap: 12px; margin-top: clamp(26px, 4vh, 36px); }
+.ez-resultado { margin-top: 22px; }
+.ez-horas-livres { margin-top: 22px; gap: 14px; }
+.ez-atalhos { gap: 14px; margin-top: clamp(24px, 3.6vh, 34px); }
+.ez-nomes { gap: 10px; margin-top: 22px; }
+.ez-navegar { margin-top: clamp(30px, 5vh, 52px); }
+
+/* Nomes: alça de arrastar e setor */
+.ez-nomes li { grid-template-columns: 30px 46px minmax(0, 1.4fr) minmax(0, 1fr) 46px; }
+.ez-nomes.com-setor li { grid-template-columns: 30px 46px minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .8fr) 46px; }
+.ez-nomes li.is-arrastando { opacity: .75; }
+.ez-nomes li.is-arrastando input { border-color: var(--ez-ouro); }
+.ez-nomes-arrastar { display: grid; width: 30px; height: 46px; place-items: center; padding: 0; border: 0; border-radius: var(--ez-raio); background: transparent; color: rgba(245, 240, 227, .45); cursor: grab; touch-action: none; }
+.ez-nomes-arrastar:hover, .ez-nomes-arrastar:focus-visible { color: var(--ez-ouro); background: rgba(255, 255, 255, .05); outline: none; }
+.ez-nomes-arrastar:active { cursor: grabbing; }
+.ez-nomes-arrastar svg { width: 20px; height: 20px; }
+.ez-nomes .ez-nomes-setor { font-size: 16px; font-weight: 400; border-color: rgba(239, 196, 73, .3); }
+.ez-mais-linha { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 860px; margin: 10px auto 0; }
+.ez-mais-linha .ez-mais { margin-top: 0; max-width: none; }
+.ez-mais.is-setor.is-on { border-style: solid; border-color: var(--ez-ouro); color: var(--ez-ouro); }
+.ez-dica-setor { max-width: 860px; margin: 14px auto 0; color: var(--ez-suave); font-size: 15px; line-height: 1.5; text-align: left; }
+.ez-dica-setor svg { display: inline; width: 15px; height: 15px; vertical-align: -2px; }
+@media (max-width: 600px) {
+  .ez-nomes li { grid-template-columns: 26px 40px minmax(0, 1fr) 44px; }
+  .ez-nomes.com-setor li { grid-template-columns: 26px 40px minmax(0, 1fr) 44px; }
+  .ez-nomes .ez-nomes-funcao { grid-column: 3 / 4; grid-row: 2; }
+  .ez-nomes .ez-nomes-setor { grid-column: 3 / 4; grid-row: 3; }
+  .ez-nomes-arrastar { width: 26px; }
+  .ez-mais-linha { grid-template-columns: 1fr; }
+  .ez-opcoes { gap: 12px; }
+}
+
+/* PDF: nada da tela antes do documento (evita a 1ª página em branco) e nomes vazios saem como "Pessoa N" */
+@media print {
+  .ez-tela, .ez-saiba, .ez-ajuda { display: none !important; }
+  .ezdoc .ezdoc-col-nome input::placeholder { color: #0b1b33 !important; }
+  .ezdoc .ezdoc-col-funcao input::placeholder { color: transparent !important; }
+}
+.ez-modal-app { width: min(100%, 560px); }
+.ez-app-imagem { display: block; width: 100%; margin: 4px 0 16px; border: 1px solid #d9d3c4; border-radius: 4px; -webkit-touch-callout: default; }
+.ez-app-dica { margin-top: 4px !important; color: #0a1a33 !important; }
