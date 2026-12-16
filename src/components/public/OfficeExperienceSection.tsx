@@ -6,11 +6,11 @@ const locations = [
     label: 'Sede',
     city: 'Palmeira dos Índios — AL',
     description: 'Sede da WS Gestão Contábil e uma das bases de atendimento presencial às empresas da região.',
-    address: 'Av. Muniz Falcão, 391, Sala 12 — São Cristóvão',
+    address: 'Av. Muniz Falcão, 381, Premier Office, Sala 12 — São Luiz, Centro',
     hours: 'Segunda a sexta, das 8h às 17h',
     phone: '(82) 99932-4884',
     mapHref: 'https://maps.app.goo.gl/nCabkeuY39TkrYv59',
-    embed: 'https://www.google.com/maps?q=WS%20Gest%C3%A3o%20Cont%C3%A1bil%2C%20Av.%20Muniz%20Falc%C3%A3o%2C%20391%2C%20Palmeira%20dos%20%C3%8Dndios%2C%20AL&z=16&output=embed',
+    embed: 'https://www.google.com/maps?q=WS%20Gest%C3%A3o%20Cont%C3%A1bil%2C%20Av.%20Muniz%20Falc%C3%A3o%2C%20381%2C%20Palmeira%20dos%20%C3%8Dndios%2C%20AL&z=16&output=embed',
   },
   {
     label: 'Filial',

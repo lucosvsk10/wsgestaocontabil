@@ -26,7 +26,7 @@ const Footer = () => {
               <div className="pt-4 border-t border-gold/20">
                 <h4 className="text-white font-medium mb-3">Filial - Palmeira dos Índios</h4>
                 <ul className="space-y-3">
-                  <li className="flex items-start space-x-3"><MapPin className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" /><span className="text-white/70 dark:text-white/80 text-sm">Av. Muniz Falcão, 391, Sala 12, São Cristóvão, Palmeira dos Índios, AL, CEP 57.680-490</span></li>
+                  <li className="flex items-start space-x-3"><MapPin className="w-5 h-5 text-gold flex-shrink-0 mt-0.5" /><span className="text-white/70 dark:text-white/80 text-sm">Av. Muniz Falcão, 381, Premier Office, Sala 12, São Luiz - Centro, Palmeira dos Índios - AL, CEP 57602-490</span></li>
                   <li className="flex items-center space-x-3"><MessageCircle className="w-5 h-5 text-gold flex-shrink-0" /><span className="text-white/70 dark:text-white/80 text-sm">(82) 99932-4884</span></li>
                   <li className="flex items-center space-x-3"><Mail className="w-5 h-5 text-gold flex-shrink-0" /><span className="text-white/70 dark:text-white/80 text-sm">wsgestao.societario@outlook.com</span></li>
                 </ul>
