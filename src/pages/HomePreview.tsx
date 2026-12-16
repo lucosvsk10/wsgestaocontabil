@@ -292,7 +292,7 @@ const HomePreview = () => {
             </div>
             <div className="preview-socials">
               <a
-                href="https://www.instagram.com/wscontabil.co/"
+                href="https://www.instagram.com/contador.ws/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
@@ -453,8 +453,8 @@ const HomePreview = () => {
                   WhatsApp (82) 99932-4884
                 </a>
                 , pelo{' '}
-                <a href="https://www.instagram.com/wscontabil.co/" target="_blank" rel="noreferrer">
-                  Instagram @wscontabil.co
+                <a href="https://www.instagram.com/contador.ws/" target="_blank" rel="noreferrer">
+                  Instagram @contador.ws
                 </a>{' '}
                 ou pelo e-mail{' '}
                 <a href="mailto:contato@wsgestaocontabil.com">contato@wsgestaocontabil.com</a>.
