@@ -1,27 +1,26 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   Check,
-  CheckCircle2,
   ClipboardList,
   Download,
   FileUp,
   MessageCircle,
+  Minus,
   Plus,
   RefreshCw,
+  UserRound,
   X,
-  XCircle,
 } from 'lucide-react';
 import PublicSiteFooter from '@/components/public/PublicSiteFooter';
 import SiteNavbar from '@/components/public/SiteNavbar';
 import { supabase } from '@/integrations/supabase/client';
 import {
+  ABERTURAS,
   agruparPorSetor,
   avisos as calcularAvisos,
-  Aviso,
   contarFolgas,
   dataBR,
   DIAS,
@@ -33,7 +32,9 @@ import {
   Funcionario,
   jornadaDiaria,
   LIMITE_SEMANA,
+  minutos,
   novoFuncionario,
+  PESSOAS_MAX,
   resumoWhatsapp,
   sugerirFolgas,
   textoFuncionamento,
@@ -46,11 +47,7 @@ import '../styles/escala-generator.css';
 
 const DOC_WIDTH = 1123; // A4 deitado a 96 dpi
 
-const PASSOS = [
-  { titulo: 'Empresa', dica: 'Dias e horário de funcionamento' },
-  { titulo: 'Equipe', dica: 'Digite os nomes ou importe do relógio de ponto' },
-  { titulo: 'Baixar', dica: 'Confira o documento e baixe o PDF' },
-] as const;
+const ETAPAS = ['Equipe', 'Dias', 'Horário', 'Nomes', 'Pronto'] as const;
 
 const HORARIOS = [
   { rotulo: '08h às 17h24', entrada: '08:00', saidaIntervalo: '12:00', voltaIntervalo: '13:00', saida: '17:24' },
@@ -58,9 +55,10 @@ const HORARIOS = [
   { rotulo: '06h às 15h24', entrada: '06:00', saidaIntervalo: '11:00', voltaIntervalo: '12:00', saida: '15:24' },
 ];
 
-const hojeBR = () => {
-  const d = new Date();
-  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+const ROTULO_ABERTURA: Record<string, string> = {
+  'seg-sex': 'Segunda a sexta',
+  'seg-sab': 'Segunda a sábado',
+  todos: 'Todos os dias',
 };
 
 const iniciais = (nome: string, i: number) => {
@@ -69,10 +67,24 @@ const iniciais = (nome: string, i: number) => {
   return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
 };
 
-function IconeAviso({ nivel }: { nivel: Aviso['nivel'] }) {
-  if (nivel === 'erro') return <XCircle className="ez-aviso-icon is-erro" aria-hidden />;
-  if (nivel === 'atencao') return <AlertTriangle className="ez-aviso-icon is-atencao" aria-hidden />;
-  return <CheckCircle2 className="ez-aviso-icon is-ok" aria-hidden />;
+const primeiroNome = (nome: string, i: number) => nome.trim().split(/\s+/)[0] || `Pessoa ${i + 1}`;
+
+/* ---------- Barra do dia (desenho do horário) ---------- */
+
+function LinhaDoDia({ entrada, saidaIntervalo, voltaIntervalo, saida }: { entrada: string; saidaIntervalo: string; voltaIntervalo: string; saida: string }) {
+  const ini = 5 * 60;
+  const fim = 20 * 60;
+  const pos = (hhmm: string) => `${Math.min(100, Math.max(0, ((minutos(hhmm) - ini) / (fim - ini)) * 100))}%`;
+  const largura = (a: string, b: string) => `${Math.max(0, ((minutos(b) - minutos(a)) / (fim - ini)) * 100)}%`;
+  return (
+    <span className="ez-linha" aria-hidden>
+      <i style={{ left: pos(entrada), width: largura(entrada, saidaIntervalo) }} />
+      <i style={{ left: pos(voltaIntervalo), width: largura(voltaIntervalo, saida) }} />
+      <small style={{ left: '0%' }}>5h</small>
+      <small style={{ left: '46.6%' }}>12h</small>
+      <small style={{ left: '100%' }}>20h</small>
+    </span>
+  );
 }
 
 /* ---------- Documento (o que vai para o PDF) ---------- */
@@ -88,43 +100,25 @@ function Documento({
   onField: (patch: Partial<EscalaDoc>) => void;
   onFuncionario: (id: string, patch: Partial<Funcionario>) => void;
 }) {
-  const { trabalho } = jornadaDiaria(doc);
   const grupos = agruparPorSetor(doc.funcionarios);
   const fechados = doc.diasAbertos.map((o, d) => (o ? -1 : d)).filter((d) => d >= 0);
-
-  const porFuncao = new Map<string, Funcionario[]>();
-  doc.funcionarios.forEach((f) => {
-    const k = f.funcao.trim().toLowerCase();
-    if (k) porFuncao.set(k, [...(porFuncao.get(k) || []), f]);
-  });
-  const comMesmaFuncao = [...porFuncao.values()].some((l) => l.length > 1);
-  const umPorFuncao = [...porFuncao.values()].every((l) =>
-    doc.diasAbertos.every((aberto, d) => !aberto || l.filter((f) => f.folgas[d]).length <= 1),
-  );
-
-  const notaFechados =
+  const nota =
     fechados.length === 1
-      ? `${DIAS_LONGOS[fechados[0]]} é a folga de todos. A segunda folga de cada funcionário é fixa no dia marcado.`
+      ? `${DIAS_LONGOS[fechados[0]]} é folga de todos.`
       : fechados.length >= 2
-        ? `${fechados
-            .map((d) => DIAS_LONGOS[d].toLowerCase())
-            .join(' e ')
-            .replace(/^./, (c) => c.toUpperCase())} são a folga de todos.`
-        : 'As duas folgas de cada funcionário são fixas nos dias marcados.';
+        ? `${fechados.map((d) => DIAS_LONGOS[d]).join(' e ')} são folga de todos.`
+        : '';
 
   return (
     <article className="ezdoc" aria-label="Documento da escala">
       <div className="ezdoc-marca">
         <img src="/assets/ws-logo.png" alt="WS Gestão Contábil" />
-        <div>
-          <strong>{WS_INSTAGRAM}</strong>
-          <span>wsgestaocontabil.com</span>
-        </div>
+        <strong>{WS_INSTAGRAM}</strong>
       </div>
 
       <header className="ezdoc-head">
         <div className="ezdoc-titulo">
-          <span className="ezdoc-kicker">ESCALA DE TRABALHO 5X2</span>
+          <span className="ezdoc-kicker">ESCALA DE TRABALHO</span>
           <input
             className="ezdoc-empresa"
             value={doc.empresa}
@@ -132,40 +126,22 @@ function Documento({
             aria-label="Nome da empresa"
             onChange={(e) => onField({ empresa: e.target.value })}
           />
-          <input
-            className="ezdoc-resp"
-            value={doc.responsavel}
-            placeholder="Responsável (opcional)"
-            aria-label="Responsável"
-            onChange={(e) => onField({ responsavel: e.target.value })}
-          />
         </div>
-        <div className="ezdoc-badge">
-          <strong>5 × 2</strong>
-          <span>5 dias de trabalho · 2 folgas por semana</span>
-        </div>
+        <dl className="ezdoc-info">
+          <div>
+            <dt>Funciona</dt>
+            <dd>{textoFuncionamento(doc.diasAbertos)}</dd>
+          </div>
+          <div>
+            <dt>Horário</dt>
+            <dd>{textoHorario(doc)}</dd>
+          </div>
+          <div>
+            <dt>Vale a partir de</dt>
+            <dd>{dataBR(doc.vigencia) || '—'}</dd>
+          </div>
+        </dl>
       </header>
-
-      <div className="ezdoc-info">
-        <div>
-          <span>FUNCIONAMENTO</span>
-          <strong>{textoFuncionamento(doc.diasAbertos)}</strong>
-        </div>
-        <div>
-          <span>HORÁRIO</span>
-          <strong>{textoHorario(doc)}</strong>
-        </div>
-        <div>
-          <span>JORNADA</span>
-          <strong>
-            {duracao(trabalho)} por dia · {duracao(trabalho * 5)} por semana
-          </strong>
-        </div>
-        <div>
-          <span>VIGÊNCIA</span>
-          <strong>A partir de {dataBR(doc.vigencia) || '—'}</strong>
-        </div>
-      </div>
 
       <table className="ezdoc-table">
         <thead>
@@ -184,29 +160,26 @@ function Documento({
         </tbody>
       </table>
 
-      <div className="ezdoc-notas">
-        <p>
-          <b>*</b> {notaFechados}
-        </p>
-        {comMesmaFuncao && umPorFuncao && (
-          <p>
-            <b>*</b> No máximo um funcionário de cada função folga por dia, para a empresa não parar.
-          </p>
-        )}
-      </div>
+      {nota && <p className="ezdoc-nota">* {nota}</p>}
 
-      <footer className="ezdoc-assin">
-        <div>
-          <i />
-          <span>Data</span>
+      <footer className="ezdoc-rodape">
+        <div className="ezdoc-assinaturas">
+          <div>
+            <i />
+            <span>Data</span>
+          </div>
+          <div>
+            <i />
+            <input value={doc.assinatura} aria-label="Quem assina" onChange={(e) => onField({ assinatura: e.target.value })} placeholder="ASSINATURA" />
+          </div>
         </div>
-        <div>
-          <i />
-          <input value={doc.assinatura} aria-label="Quem assina" onChange={(e) => onField({ assinatura: e.target.value })} placeholder="DIRETORIA" />
+        <div className="ezdoc-qr">
+          <img src="/assets/qr-escala-5x2.svg" alt="QR code para criar uma escala" />
+          <span>
+            <strong>Crie uma escala como esta, grátis</strong>
+            Aponte a câmera do celular
+          </span>
         </div>
-        <p>
-          Gerado grátis em <b>wsgestaocontabil.com/escala-5x2</b> · {hojeBR()}
-        </p>
       </footer>
     </article>
   );
@@ -231,21 +204,16 @@ function GrupoLinhas({
         </tr>
       )}
       {itens.map((f) => (
-        <tr key={f.id} className={contarFolgas(f) < 2 ? 'is-falta' : undefined}>
+        <tr key={f.id}>
           <td className="ezdoc-col-nome">
-            <input value={f.nome} placeholder="Nome do funcionário" aria-label="Nome do funcionário" onChange={(e) => onFuncionario(f.id, { nome: e.target.value })} />
+            <input value={f.nome} placeholder="Nome" aria-label="Nome do funcionário" onChange={(e) => onFuncionario(f.id, { nome: e.target.value })} />
           </td>
           <td className="ezdoc-col-funcao">
             <input value={f.funcao} placeholder="Função" aria-label="Função" onChange={(e) => onFuncionario(f.id, { funcao: e.target.value })} />
-            {f.obs && <em>{f.obs}</em>}
           </td>
           {f.folgas.map((folga, d) => (
             <td key={d} className={folga ? 'ezdoc-folga' : 'ezdoc-trab'}>
-              <button
-                type="button"
-                onClick={() => onToggle(f.id, d)}
-                aria-label={`${f.nome || 'Funcionário'}: ${DIAS_LONGOS[d]} ${folga ? 'folga' : 'trabalha'}`}
-              >
+              <button type="button" onClick={() => onToggle(f.id, d)} aria-label={`${f.nome || 'Funcionário'}: ${DIAS_LONGOS[d]} ${folga ? 'folga' : 'trabalha'}`}>
                 {folga ? 'Folga' : 'Trabalha'}
               </button>
             </td>
@@ -258,7 +226,7 @@ function GrupoLinhas({
 
 /* ---------- Importar equipe ---------- */
 
-function Importador({ onAplicar }: { onAplicar: (pessoas: PessoaImportada[], substituir: boolean) => void }) {
+function Importador({ onAplicar }: { onAplicar: (pessoas: PessoaImportada[]) => void }) {
   const [lendo, setLendo] = useState(false);
   const [erro, setErro] = useState('');
   const [achados, setAchados] = useState<(PessoaImportada & { ok: boolean })[] | null>(null);
@@ -268,11 +236,12 @@ function Importador({ onAplicar }: { onAplicar: (pessoas: PessoaImportada[], sub
 
   const receber = (lista: PessoaImportada[]) => {
     if (!lista.length) {
-      setErro('Não encontramos nomes nesse arquivo. Tente colar a lista de nomes.');
+      setErro('Não achamos nomes aqui. Tente colar a lista de nomes, um por linha.');
       setAchados(null);
       return;
     }
     setErro('');
+    setColar(false);
     setAchados(lista.map((p) => ({ ...p, ok: true })));
   };
 
@@ -283,7 +252,7 @@ function Importador({ onAplicar }: { onAplicar: (pessoas: PessoaImportada[], sub
     try {
       receber(await importarArquivo(arquivo));
     } catch {
-      setErro('Não conseguimos ler esse arquivo. Tente um PDF, uma planilha ou cole a lista de nomes.');
+      setErro('Não conseguimos ler esse arquivo. Tente um PDF, uma planilha ou cole os nomes.');
     } finally {
       setLendo(false);
     }
@@ -293,52 +262,34 @@ function Importador({ onAplicar }: { onAplicar: (pessoas: PessoaImportada[], sub
 
   if (achados) {
     return (
-      <div className="ez-import-result">
-        <div className="ez-import-result-head">
-          <strong>
-            {achados.length} {achados.length === 1 ? 'pessoa encontrada' : 'pessoas encontradas'}
-          </strong>
-          <button type="button" className="ez-link" onClick={() => setAchados(null)}>
-            Cancelar
-          </button>
-        </div>
+      <div className="ez-achados">
+        <p className="ez-achados-titulo">
+          Encontramos <strong>{achados.length}</strong> {achados.length === 1 ? 'pessoa' : 'pessoas'}. Desmarque quem não entra na escala.
+        </p>
         <ul>
           {achados.map((p, i) => (
             <li key={`${p.nome}-${i}`}>
-              <label>
+              <label className={p.ok ? 'is-on' : undefined}>
                 <input
                   type="checkbox"
                   checked={p.ok}
                   onChange={(e) => setAchados((l) => (l || []).map((x, j) => (j === i ? { ...x, ok: e.target.checked } : x)))}
                 />
+                <span className="ez-check-box" aria-hidden>
+                  <Check />
+                </span>
                 <span>{p.nome}</span>
                 {p.funcao && <small>{p.funcao}</small>}
               </label>
             </li>
           ))}
         </ul>
-        <div className="ez-import-result-acoes">
-          <button
-            type="button"
-            className="ez-btn is-gold"
-            disabled={!escolhidos.length}
-            onClick={() => {
-              onAplicar(escolhidos, true);
-              setAchados(null);
-            }}
-          >
-            Usar estes {escolhidos.length}
+        <div className="ez-achados-acoes">
+          <button type="button" className="ez-btn is-ouro" disabled={!escolhidos.length} onClick={() => { onAplicar(escolhidos); setAchados(null); }}>
+            Usar {escolhidos.length} {escolhidos.length === 1 ? 'nome' : 'nomes'}
           </button>
-          <button
-            type="button"
-            className="ez-btn is-linha"
-            disabled={!escolhidos.length}
-            onClick={() => {
-              onAplicar(escolhidos, false);
-              setAchados(null);
-            }}
-          >
-            Somar à equipe
+          <button type="button" className="ez-btn is-linha" onClick={() => setAchados(null)}>
+            Cancelar
           </button>
         </div>
       </div>
@@ -346,62 +297,41 @@ function Importador({ onAplicar }: { onAplicar: (pessoas: PessoaImportada[], sub
   }
 
   return (
-    <div className="ez-import">
+    <div className="ez-atalhos">
       <label
-        className={`ez-drop${arrastando ? ' is-over' : ''}`}
-        onDragOver={(e) => {
-          e.preventDefault();
-          setArrastando(true);
-        }}
+        className={`ez-atalho${arrastando ? ' is-over' : ''}`}
+        onDragOver={(e) => { e.preventDefault(); setArrastando(true); }}
         onDragLeave={() => setArrastando(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setArrastando(false);
-          lerArquivo(e.dataTransfer.files?.[0]);
-        }}
+        onDrop={(e) => { e.preventDefault(); setArrastando(false); lerArquivo(e.dataTransfer.files?.[0]); }}
       >
-        <input
-          type="file"
-          accept=".pdf,.xlsx,.xls,.csv,.txt,application/pdf"
-          onChange={(e) => {
-            lerArquivo(e.target.files?.[0]);
-            e.target.value = '';
-          }}
-        />
+        <input type="file" accept=".pdf,.xlsx,.xls,.csv,.txt,application/pdf" onChange={(e) => { lerArquivo(e.target.files?.[0]); e.target.value = ''; }} />
         <FileUp aria-hidden />
         <span>
-          <strong>{lendo ? 'Lendo o arquivo…' : 'Importar do relógio de ponto'}</strong>
-          <small>Arraste o PDF do espelho de ponto ou uma planilha. O arquivo não sai do seu computador.</small>
+          <strong>{lendo ? 'Lendo o arquivo…' : 'Puxar do relógio de ponto'}</strong>
+          <small>PDF do espelho de ponto ou planilha</small>
         </span>
       </label>
-      {colar ? (
+      <button type="button" className={`ez-atalho${colar ? ' is-on' : ''}`} onClick={() => setColar((c) => !c)}>
+        <ClipboardList aria-hidden />
+        <span>
+          <strong>Colar uma lista</strong>
+          <small>Do WhatsApp, do Excel, de onde for</small>
+        </span>
+      </button>
+      {colar && (
         <div className="ez-colar">
-          <textarea
-            value={texto}
-            onChange={(e) => setTexto(e.target.value)}
-            rows={5}
-            placeholder={'Um nome por linha. Se quiser, a função depois do traço:\nMaria da Silva - Caixa\nJoão Pedro Santos - Vendedor'}
-          />
-          <div>
-            <button type="button" className="ez-btn is-gold" onClick={() => receber(extrairDeTexto(texto))} disabled={!texto.trim()}>
-              Ler nomes
-            </button>
-            <button type="button" className="ez-link" onClick={() => setColar(false)}>
-              Fechar
-            </button>
-          </div>
+          <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={5} placeholder={'Um nome por linha. A função pode vir depois do traço:\nMaria da Silva - Caixa\nJoão Pedro Santos - Vendedor'} autoFocus />
+          <button type="button" className="ez-btn is-ouro" onClick={() => receber(extrairDeTexto(texto))} disabled={!texto.trim()}>
+            Ler nomes
+          </button>
         </div>
-      ) : (
-        <button type="button" className="ez-link ez-colar-abrir" onClick={() => setColar(true)}>
-          <ClipboardList aria-hidden /> Ou cole uma lista de nomes
-        </button>
       )}
-      {erro && <p className="ez-import-erro">{erro}</p>}
+      {erro && <p className="ez-erro">{erro}</p>}
     </div>
   );
 }
 
-/* ---------- Pedido de diagnóstico ---------- */
+/* ---------- Pedido de revisão ---------- */
 
 function LeadModal({ doc, onClose }: { doc: EscalaDoc; onClose: () => void }) {
   const [nome, setNome] = useState('');
@@ -457,17 +387,17 @@ function LeadModal({ doc, onClose }: { doc: EscalaDoc; onClose: () => void }) {
         </button>
         {pronto ? (
           <div className="ez-modal-ok">
-            <CheckCircle2 />
+            <Check />
             <h2 id="ez-lead-titulo">Pronto! Agora é só enviar.</h2>
             <p>Abrimos o WhatsApp da WS com o resumo da sua escala. Envie a mensagem e um especialista responde de segunda a sexta, das 8h às 17h.</p>
-            <button type="button" className="ez-btn is-gold" onClick={onClose}>
+            <button type="button" className="ez-btn is-ouro" onClick={onClose}>
               Voltar para a escala
             </button>
           </div>
         ) : (
           <form onSubmit={enviar}>
-            <span className="ez-kicker">REVISÃO GRÁTIS</span>
-            <h2 id="ez-lead-titulo">A WS confere a sua escala</h2>
+            <span className="ez-sobre">REVISÃO GRÁTIS</span>
+            <h2 id="ez-lead-titulo">Um contador da WS confere a sua escala</h2>
             <p>Mandamos o resumo para o WhatsApp da WS e um especialista revisa com a convenção da sua categoria.</p>
             <label className="ez-campo">
               <span>Seu nome</span>
@@ -481,7 +411,7 @@ function LeadModal({ doc, onClose }: { doc: EscalaDoc; onClose: () => void }) {
               <span>Empresa</span>
               <input value={empresa} onChange={(e) => setEmpresa(e.target.value)} autoComplete="organization" />
             </label>
-            <label className="ez-check">
+            <label className="ez-aceite">
               <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               <span>
                 Autorizo a WS a falar comigo pelo WhatsApp sobre esta escala.{' '}
@@ -490,7 +420,7 @@ function LeadModal({ doc, onClose }: { doc: EscalaDoc; onClose: () => void }) {
                 </Link>
               </span>
             </label>
-            <button type="submit" className="ez-btn is-gold is-cheio" disabled={!valido || enviando}>
+            <button type="submit" className="ez-btn is-ouro is-cheio" disabled={!valido || enviando}>
               <MessageCircle /> {enviando ? 'Abrindo…' : 'Enviar para a WS'}
             </button>
           </form>
@@ -503,22 +433,24 @@ function LeadModal({ doc, onClose }: { doc: EscalaDoc; onClose: () => void }) {
 /* ---------- Página ---------- */
 
 export default function EscalaGeneratorPage() {
-  const [doc, setDoc] = useState<EscalaDoc>(
-    () => (typeof window !== 'undefined' && docDaUrl(window.location.search)) || docInicial(),
-  );
-  const [passo, setPasso] = useState(0);
-  const [leadAberto, setLeadAberto] = useState(false);
+  const [doc, setDoc] = useState<EscalaDoc>(() => (typeof window !== 'undefined' && docDaUrl(window.location.search)) || docInicial());
+  const [etapa, setEtapa] = useState(0);
+  const [direcao, setDirecao] = useState<'frente' | 'tras'>('frente');
   const [horarioLivre, setHorarioLivre] = useState(false);
-  const [comSetor, setComSetor] = useState(false);
+  const [verPapel, setVerPapel] = useState(false);
+  const [leadAberto, setLeadAberto] = useState(false);
   const [escala, setEscala] = useState(1);
   const [altura, setAltura] = useState(794);
   const palcoRef = useRef<HTMLDivElement>(null);
   const papelRef = useRef<HTMLDivElement>(null);
-  const editorRef = useRef<HTMLElement>(null);
+  const topoRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
     document.title = 'Gerador de escala 5x2 grátis | WS Gestão Contábil';
+    // Deixa os botões de navegação grudarem no rodapé da tela (overflow hidden global impede o sticky).
+    document.documentElement.classList.add('ez-html');
+    return () => document.documentElement.classList.remove('ez-html');
   }, []);
 
   // O documento tem largura fixa de A4 deitado; na tela ele encolhe para caber.
@@ -535,7 +467,7 @@ export default function EscalaGeneratorPage() {
     ro.observe(palco);
     ro.observe(papel);
     return () => ro.disconnect();
-  }, []);
+  }, [etapa, verPapel]);
 
   // No PDF o documento precisa caber numa folha A4 deitada: encolhe se a equipe for grande.
   useEffect(() => {
@@ -568,49 +500,66 @@ export default function EscalaGeneratorPage() {
   }, []);
 
   const lista = useMemo(() => calcularAvisos(doc), [doc]);
-  const { trabalho, intervalo } = jornadaDiaria(doc);
-  const funcoes = useMemo(() => [...new Set(doc.funcionarios.map((f) => f.funcao.trim()).filter(Boolean))], [doc.funcionarios]);
-  const setores = useMemo(() => [...new Set(doc.funcionarios.map((f) => f.setor.trim()).filter(Boolean))], [doc.funcionarios]);
+  const { trabalho } = jornadaDiaria(doc);
+  const n = doc.funcionarios.length;
+  const aberturaAtual = ABERTURAS.find((a) => a.dias.every((v, i) => v === doc.diasAbertos[i]))?.valor;
   const presetAtivo = HORARIOS.findIndex(
     (h) => h.entrada === doc.entrada && h.saida === doc.saida && h.saidaIntervalo === doc.saidaIntervalo && h.voltaIntervalo === doc.voltaIntervalo,
   );
+  const passou42 = trabalho * 5 > LIMITE_SEMANA;
+  const erros = lista.filter((a) => a.nivel === 'erro');
+  const cobertura = DIAS.map((_, d) => (doc.diasAbertos[d] ? doc.funcionarios.filter((f) => !f.folgas[d]).length : null));
+  const faltaFolga = doc.funcionarios.filter((f) => contarFolgas(f) < 2);
+  const diaVazio = cobertura.findIndex((c) => c === 0);
 
   const mudar = (patch: Partial<EscalaDoc>) => setDoc((d) => ({ ...d, ...patch }));
   const mudarFunc = (id: string, patch: Partial<Funcionario>) =>
     setDoc((d) => ({ ...d, funcionarios: d.funcionarios.map((f) => (f.id === id ? { ...f, ...patch } : f)) }));
   const alternar = (id: string, dia: number) =>
-    setDoc((d) => ({
-      ...d,
-      funcionarios: d.funcionarios.map((f) => (f.id === id ? { ...f, folgas: f.folgas.map((x, i) => (i === dia ? !x : x)) } : f)),
-    }));
-  const alternarDia = (dia: number) =>
-    setDoc((d) => sugerirFolgas({ ...d, diasAbertos: d.diasAbertos.map((o, i) => (i === dia ? !o : o)) }));
-  const adicionar = () =>
+    setDoc((d) => ({ ...d, funcionarios: d.funcionarios.map((f) => (f.id === id ? { ...f, folgas: f.folgas.map((x, i) => (i === dia ? !x : x)) } : f)) }));
+  const definirPessoas = (qtd: number) =>
     setDoc((d) => {
-      const ultimo = d.funcionarios[d.funcionarios.length - 1];
-      const novo = novoFuncionario({ setor: ultimo?.setor || '' }, d.diasAbertos);
-      return sugerirFolgas({ ...d, funcionarios: [...d.funcionarios, novo] });
+      const alvo = Math.min(PESSOAS_MAX, Math.max(1, qtd));
+      const atuais = d.funcionarios.slice(0, alvo);
+      while (atuais.length < alvo) atuais.push(novoFuncionario({}, d.diasAbertos));
+      return sugerirFolgas({ ...d, funcionarios: atuais });
     });
-  const remover = (id: string) => setDoc((d) => ({ ...d, funcionarios: d.funcionarios.filter((f) => f.id !== id) }));
-  const aplicarImportados = (pessoas: PessoaImportada[], substituir: boolean) =>
-    setDoc((d) => {
-      const novos = pessoas.map((p) => novoFuncionario({ nome: p.nome, funcao: p.funcao }, d.diasAbertos));
-      // Linhas vazias (sem nome) do exemplo inicial saem quando chega a equipe de verdade.
-      const atuais = substituir ? [] : d.funcionarios.filter((f) => f.nome.trim());
-      return sugerirFolgas({ ...d, funcionarios: [...atuais, ...novos] });
-    });
+  const definirDias = (dias: boolean[]) => setDoc((d) => sugerirFolgas({ ...d, diasAbertos: [...dias] }));
+  const alternarDia = (dia: number) => definirDias(doc.diasAbertos.map((o, i) => (i === dia ? !o : o)));
+  const aplicarImportados = (pessoas: PessoaImportada[]) =>
+    setDoc((d) => sugerirFolgas({ ...d, funcionarios: pessoas.slice(0, 30).map((p) => novoFuncionario({ nome: p.nome, funcao: p.funcao }, d.diasAbertos)) }));
 
-  const irPara = (n: number) => {
-    setPasso(n);
-    const el = editorRef.current;
+  const irPara = (alvo: number) => {
+    setDirecao(alvo >= etapa ? 'frente' : 'tras');
+    setEtapa(alvo);
+    const el = topoRef.current;
     if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const erros = lista.filter((a) => a.nivel === 'erro').length;
-  const atencoes = lista.filter((a) => a.nivel === 'atencao').length;
-  const problemas = lista.filter((a) => a.nivel !== 'ok');
-  const semNome = doc.funcionarios.filter((f) => !f.nome.trim()).length;
-  const passou42 = trabalho * 5 > LIMITE_SEMANA;
+  // Enter avança (menos dentro de áreas de texto longas).
+  const aoTeclar = (e: React.KeyboardEvent) => {
+    const alvo = e.target as HTMLElement;
+    if (e.key !== 'Enter' || alvo.tagName === 'TEXTAREA' || etapa >= 4) return;
+    if (alvo.dataset.nome !== undefined) {
+      const proximo = document.querySelector<HTMLInputElement>(`[data-nome="${Number(alvo.dataset.nome) + 1}"]`);
+      e.preventDefault();
+      if (proximo) proximo.focus();
+      else irPara(4);
+      return;
+    }
+    if (alvo.tagName === 'INPUT') {
+      e.preventDefault();
+      irPara(etapa + 1);
+    }
+  };
+
+  const mensagem = erros.length
+    ? faltaFolga.length
+      ? `${primeiroNome(faltaFolga[0].nome, doc.funcionarios.indexOf(faltaFolga[0]))} está com menos de 2 folgas. Toque num dia para marcar a folga.`
+      : diaVazio >= 0
+        ? `Na ${DIAS_LONGOS[diaVazio].toLowerCase()} ninguém trabalha. Troque a folga de alguém desse dia.`
+        : erros[0].texto
+    : 'Tudo certo: cada pessoa tem 2 folgas e nenhum dia fica sem gente.';
 
   return (
     <div className="home-preview ez-page">
@@ -618,296 +567,296 @@ export default function EscalaGeneratorPage() {
         <SiteNavbar ativo="escala" />
       </div>
 
-      <main className="ez-main">
-        <section className="ez-hero ez-noprint">
-          <div className="ez-hero-copy">
-            <span className="ez-kicker">FERRAMENTA GRÁTIS DA WS</span>
-            <h1>
-              MONTE SUA
-              <br />
-              ESCALA 5X2
-            </h1>
-            <p>Em 3 passos e sem cadastro. Você coloca a equipe, as folgas saem distribuídas e o PDF fica pronto para assinar.</p>
-          </div>
-          <ol className="ez-como">
-            {PASSOS.map((p, i) => (
-              <li key={p.titulo}>
-                <b>{String(i + 1).padStart(2, '0')}</b>
-                <span>
-                  <strong>{p.titulo}</strong>
-                  {p.dica}
-                </span>
+      <main className="ez-main" onKeyDown={aoTeclar}>
+        <div className="ez-topo ez-noprint" ref={topoRef}>
+          <span className="ez-sobre">ESCALA 5X2 GRÁTIS · SEM CADASTRO</span>
+          <ol className="ez-trilha" aria-label="Etapas">
+            {ETAPAS.map((t, i) => (
+              <li key={t} className={`${i === etapa ? 'is-atual' : ''}${i < etapa ? ' is-feito' : ''}`}>
+                <button type="button" onClick={() => i < etapa && irPara(i)} disabled={i > etapa} aria-current={i === etapa ? 'step' : undefined}>
+                  <span>{i < etapa ? <Check aria-hidden /> : i + 1}</span>
+                  {t}
+                </button>
               </li>
             ))}
           </ol>
-        </section>
+          <div className="ez-progresso" aria-hidden>
+            <i style={{ width: `${(etapa / (ETAPAS.length - 1)) * 100}%` }} />
+          </div>
+        </div>
 
-        <div className="ez-work">
-          <section className="ez-editor ez-noprint" ref={editorRef} aria-label="Montar a escala">
-            <nav className="ez-passos" aria-label="Passos">
-              {PASSOS.map((p, i) => (
-                <button
-                  key={p.titulo}
-                  type="button"
-                  className={`${passo === i ? 'is-atual' : ''}${passo > i ? ' is-feito' : ''}`}
-                  aria-current={passo === i ? 'step' : undefined}
-                  onClick={() => irPara(i)}
-                >
-                  <b>{passo > i ? <Check aria-hidden /> : String(i + 1).padStart(2, '0')}</b>
-                  {p.titulo}
+        <section className={`ez-palco-etapa ez-noprint is-${direcao}`} key={etapa} aria-live="polite">
+          {etapa === 0 && (
+            <div className="ez-pergunta">
+              <h1>
+                Quantas pessoas <em>trabalham</em> na sua empresa?
+              </h1>
+              <p className="ez-ajuda-texto">Conte todo mundo que vai entrar na escala. Dá para mudar depois.</p>
+              <div className="ez-contador-grande">
+                <button type="button" aria-label="Menos uma pessoa" onClick={() => definirPessoas(n - 1)} disabled={n <= 1}>
+                  <Minus />
                 </button>
-              ))}
-            </nav>
+                <output key={n} aria-live="polite">{n}</output>
+                <button type="button" aria-label="Mais uma pessoa" onClick={() => definirPessoas(n + 1)} disabled={n >= PESSOAS_MAX}>
+                  <Plus />
+                </button>
+              </div>
+              <div className="ez-bonecos" aria-hidden>
+                {doc.funcionarios.map((f, i) => (
+                  <span key={f.id} style={{ animationDelay: `${i * 30}ms` }}>
+                    <UserRound />
+                  </span>
+                ))}
+              </div>
+              <div className="ez-rapidos">
+                {[2, 3, 5, 8, 10].map((q) => (
+                  <button key={q} type="button" className={n === q ? 'is-on' : undefined} onClick={() => definirPessoas(q)}>
+                    {q} pessoas
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
-            {passo === 0 && (
-              <div className="ez-passo">
-                <label className="ez-campo">
-                  <span>Nome da empresa</span>
-                  <input className="ez-input-grande" value={doc.empresa} placeholder="Ex.: Mercadinho Bom Preço" onChange={(e) => mudar({ empresa: e.target.value })} />
-                </label>
-
-                <div className="ez-grupo">
-                  <span className="ez-rotulo">Em que dias a empresa abre?</span>
-                  <div className="ez-dias" role="group" aria-label="Dias de funcionamento">
-                    {DIAS.map((l, d) => (
-                      <button key={l} type="button" className={doc.diasAbertos[d] ? 'is-on' : undefined} aria-pressed={doc.diasAbertos[d]} aria-label={DIAS_LONGOS[d]} onClick={() => alternarDia(d)}>
-                        {l}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="ez-grupo">
-                  <span className="ez-rotulo">Qual é o horário? (com 1h de intervalo)</span>
-                  <div className="ez-chips">
-                    {HORARIOS.map((h, i) => (
-                      <button
-                        key={h.rotulo}
-                        type="button"
-                        className={!horarioLivre && presetAtivo === i ? 'is-on' : undefined}
-                        onClick={() => {
-                          setHorarioLivre(false);
-                          mudar({ entrada: h.entrada, saidaIntervalo: h.saidaIntervalo, voltaIntervalo: h.voltaIntervalo, saida: h.saida });
-                        }}
-                      >
-                        {h.rotulo}
-                      </button>
-                    ))}
-                    <button type="button" className={horarioLivre || presetAtivo < 0 ? 'is-on' : undefined} onClick={() => setHorarioLivre(true)}>
-                      Outro horário
-                    </button>
-                  </div>
-                  {(horarioLivre || presetAtivo < 0) && (
-                    <div className="ez-horas">
-                      <label className="ez-campo">
-                        <span>Entrada</span>
-                        <input type="time" value={doc.entrada} onChange={(e) => mudar({ entrada: e.target.value })} />
-                      </label>
-                      <label className="ez-campo">
-                        <span>Saída para o almoço</span>
-                        <input type="time" value={doc.saidaIntervalo} onChange={(e) => mudar({ saidaIntervalo: e.target.value })} />
-                      </label>
-                      <label className="ez-campo">
-                        <span>Volta do almoço</span>
-                        <input type="time" value={doc.voltaIntervalo} onChange={(e) => mudar({ voltaIntervalo: e.target.value })} />
-                      </label>
-                      <label className="ez-campo">
-                        <span>Saída</span>
-                        <input type="time" value={doc.saida} onChange={(e) => mudar({ saida: e.target.value })} />
-                      </label>
-                    </div>
-                  )}
-                  <p className={`ez-jornada${passou42 ? ' is-erro' : ''}`}>
-                    {passou42 ? <XCircle aria-hidden /> : <CheckCircle2 aria-hidden />}
-                    <span>
-                      <strong>{duracao(trabalho)}</strong> por dia · <strong>{duracao(trabalho * 5)}</strong> por semana
-                      {intervalo > 0 && ` · intervalo de ${duracao(intervalo)}`}
-                      {passou42 && ' · passa do limite de 42h'}
+          {etapa === 1 && (
+            <div className="ez-pergunta">
+              <h1>
+                Em que dias a empresa <em>abre</em>?
+              </h1>
+              <p className="ez-ajuda-texto">Escolha um jeito pronto ou toque nos dias.</p>
+              <div className="ez-opcoes">
+                {ABERTURAS.map((a) => (
+                  <button key={a.valor} type="button" className={`ez-opcao${aberturaAtual === a.valor ? ' is-on' : ''}`} onClick={() => definirDias(a.dias)}>
+                    <strong>{ROTULO_ABERTURA[a.valor]}</strong>
+                    <span className="ez-semaninha" aria-hidden>
+                      {a.dias.map((on, i) => (
+                        <i key={i} className={on ? 'is-on' : undefined}>
+                          {DIAS[i][0]}
+                        </i>
+                      ))}
                     </span>
-                  </p>
-                </div>
+                    <span className="ez-opcao-marca" aria-hidden>
+                      <Check />
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="ez-dias-grandes" role="group" aria-label="Dias de funcionamento">
+                {DIAS.map((l, d) => (
+                  <button key={l} type="button" className={doc.diasAbertos[d] ? 'is-on' : undefined} aria-pressed={doc.diasAbertos[d]} aria-label={DIAS_LONGOS[d]} onClick={() => alternarDia(d)}>
+                    <span>{l}</span>
+                    <small>{doc.diasAbertos[d] ? 'aberto' : 'fechado'}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
-                <label className="ez-campo ez-campo-curto">
-                  <span>A escala vale a partir de</span>
+          {etapa === 2 && (
+            <div className="ez-pergunta">
+              <h1>
+                Que horas <em>começa e termina</em> o expediente?
+              </h1>
+              <p className="ez-ajuda-texto">Já conta 1 hora de almoço. Com a lei nova, são até 42 horas por semana.</p>
+              <div className="ez-opcoes">
+                {HORARIOS.map((h, i) => (
+                  <button
+                    key={h.rotulo}
+                    type="button"
+                    className={`ez-opcao${!horarioLivre && presetAtivo === i ? ' is-on' : ''}`}
+                    onClick={() => {
+                      setHorarioLivre(false);
+                      mudar({ entrada: h.entrada, saidaIntervalo: h.saidaIntervalo, voltaIntervalo: h.voltaIntervalo, saida: h.saida });
+                    }}
+                  >
+                    <strong>{h.rotulo}</strong>
+                    <LinhaDoDia {...h} />
+                    <span className="ez-opcao-marca" aria-hidden>
+                      <Check />
+                    </span>
+                  </button>
+                ))}
+                <button type="button" className={`ez-opcao${horarioLivre || presetAtivo < 0 ? ' is-on' : ''}`} onClick={() => setHorarioLivre(true)}>
+                  <strong>Outro horário</strong>
+                  <small className="ez-opcao-sub">Eu digito</small>
+                  <span className="ez-opcao-marca" aria-hidden>
+                    <Check />
+                  </span>
+                </button>
+              </div>
+              {(horarioLivre || presetAtivo < 0) && (
+                <div className="ez-horas-livres">
+                  <label className="ez-campo">
+                    <span>Chega às</span>
+                    <input type="time" value={doc.entrada} onChange={(e) => mudar({ entrada: e.target.value })} />
+                  </label>
+                  <label className="ez-campo">
+                    <span>Sai para almoçar</span>
+                    <input type="time" value={doc.saidaIntervalo} onChange={(e) => mudar({ saidaIntervalo: e.target.value })} />
+                  </label>
+                  <label className="ez-campo">
+                    <span>Volta do almoço</span>
+                    <input type="time" value={doc.voltaIntervalo} onChange={(e) => mudar({ voltaIntervalo: e.target.value })} />
+                  </label>
+                  <label className="ez-campo">
+                    <span>Vai embora às</span>
+                    <input type="time" value={doc.saida} onChange={(e) => mudar({ saida: e.target.value })} />
+                  </label>
+                </div>
+              )}
+              <p className={`ez-resultado${passou42 ? ' is-erro' : ''}`}>
+                <strong>{duracao(trabalho)}</strong> por dia × 5 dias = <strong>{duracao(trabalho * 5)}</strong> por semana
+                <span>{passou42 ? 'Passa de 42h. Diminua o horário.' : 'Dentro da lei'}</span>
+              </p>
+            </div>
+          )}
+
+          {etapa === 3 && (
+            <div className="ez-pergunta">
+              <h1>
+                Como se <em>chamam</em>?
+              </h1>
+              <p className="ez-ajuda-texto">Escreva os nomes. A função é opcional. Se tiver a lista pronta, puxe de uma vez:</p>
+              <Importador onAplicar={aplicarImportados} />
+              <ol className="ez-nomes">
+                {doc.funcionarios.map((f, i) => (
+                  <li key={f.id} style={{ animationDelay: `${i * 40}ms` }}>
+                    <span className="ez-nomes-num" aria-hidden>
+                      {iniciais(f.nome, i)}
+                    </span>
+                    <input data-nome={i} value={f.nome} placeholder={`Nome da pessoa ${i + 1}`} aria-label={`Nome da pessoa ${i + 1}`} onChange={(e) => mudarFunc(f.id, { nome: e.target.value })} autoFocus={i === 0 && !f.nome} />
+                    <input className="ez-nomes-funcao" value={f.funcao} placeholder="Função (opcional)" aria-label={`Função da pessoa ${i + 1}`} onChange={(e) => mudarFunc(f.id, { funcao: e.target.value })} />
+                    <button type="button" aria-label={`Tirar ${f.nome || `pessoa ${i + 1}`}`} onClick={() => setDoc((d) => sugerirFolgas({ ...d, funcionarios: d.funcionarios.filter((x) => x.id !== f.id) }))} disabled={n <= 1}>
+                      <X />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+              <button type="button" className="ez-mais" onClick={() => definirPessoas(n + 1)} disabled={n >= PESSOAS_MAX}>
+                <Plus aria-hidden /> Mais uma pessoa
+              </button>
+            </div>
+          )}
+
+          {etapa === 4 && (
+            <div className="ez-pronto">
+              <div className="ez-pronto-topo">
+                <svg className="ez-selo" viewBox="0 0 52 52" aria-hidden>
+                  <circle cx="26" cy="26" r="24" />
+                  <path d="M15 27 l7 7 l15 -16" />
+                </svg>
+                <div>
+                  <h1>
+                    Sua escala está <em>pronta</em>.
+                  </h1>
+                  <p className="ez-ajuda-texto">Toque num dia para trocar a folga. Em amarelo, quem está de folga.</p>
+                </div>
+              </div>
+
+              <div className="ez-quadro" style={{ ['--linhas' as string]: n }}>
+                <div className="ez-quadro-cab">
+                  <span />
+                  {DIAS.map((l, d) => (
+                    <span key={l} className={doc.diasAbertos[d] ? undefined : 'is-fechado'}>
+                      {l}
+                    </span>
+                  ))}
+                </div>
+                {doc.funcionarios.map((f, i) => (
+                  <div className="ez-quadro-linha" key={f.id}>
+                    <span className="ez-quadro-nome">
+                      <b>{iniciais(f.nome, i)}</b>
+                      {primeiroNome(f.nome, i)}
+                    </span>
+                    {f.folgas.map((folga, d) => (
+                      <button
+                        key={`${d}-${folga}`}
+                        type="button"
+                        className={`ez-celula${!doc.diasAbertos[d] ? ' is-fechado' : folga ? ' is-folga' : ''}`}
+                        style={{ animationDelay: `${(i * 7 + d) * 18}ms` }}
+                        onClick={() => alternar(f.id, d)}
+                        aria-label={`${primeiroNome(f.nome, i)}, ${DIAS_LONGOS[d]}: ${folga ? 'folga' : 'trabalha'}. Tocar para trocar.`}
+                      >
+                        {folga ? 'Folga' : ''}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+                <div className="ez-quadro-cobertura">
+                  <span>Trabalhando</span>
+                  {cobertura.map((c, d) => (
+                    <span key={d} className={c === null ? 'is-fechado' : c === 0 ? 'is-zero' : undefined}>
+                      {c === null ? '—' : c}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <p className={`ez-veredito${erros.length ? ' is-erro' : ''}`}>{mensagem}</p>
+
+              <div className="ez-final">
+                <label className="ez-campo">
+                  <span>Nome da empresa (vai no papel)</span>
+                  <input value={doc.empresa} placeholder="Ex.: Mercadinho Bom Preço" onChange={(e) => mudar({ empresa: e.target.value })} />
+                </label>
+                <label className="ez-campo">
+                  <span>Vale a partir de</span>
                   <input type="date" value={doc.vigencia} onChange={(e) => mudar({ vigencia: e.target.value })} />
                 </label>
-
-                <div className="ez-passo-fim">
-                  <span />
-                  <button type="button" className="ez-btn is-gold" onClick={() => irPara(1)}>
-                    Próximo: equipe <ArrowRight />
-                  </button>
-                </div>
               </div>
-            )}
 
-            {passo === 1 && (
-              <div className="ez-passo">
-                <Importador onAplicar={aplicarImportados} />
-
-                <div className="ez-equipe-topo">
-                  <span className="ez-rotulo">
-                    Equipe · {doc.funcionarios.length} {doc.funcionarios.length === 1 ? 'pessoa' : 'pessoas'}
-                  </span>
-                  <button type="button" className="ez-link" onClick={() => setDoc((d) => sugerirFolgas(d))}>
-                    <RefreshCw aria-hidden /> Redistribuir folgas
-                  </button>
-                </div>
-
-                <datalist id="ez-funcoes">
-                  {funcoes.map((s) => (
-                    <option key={s} value={s} />
-                  ))}
-                </datalist>
-                <datalist id="ez-setores">
-                  {setores.map((s) => (
-                    <option key={s} value={s} />
-                  ))}
-                </datalist>
-
-                <ol className="ez-crachas">
-                  {doc.funcionarios.map((f, i) => {
-                    const n = contarFolgas(f);
-                    return (
-                      <li key={f.id} className="ez-cracha">
-                        <div className="ez-cracha-topo">
-                          <span className="ez-avatar" aria-hidden>
-                            {iniciais(f.nome, i)}
-                          </span>
-                          <div className="ez-cracha-campos">
-                            <input className="ez-cracha-nome" value={f.nome} placeholder={`Nome da pessoa ${i + 1}`} aria-label={`Nome da pessoa ${i + 1}`} onChange={(e) => mudarFunc(f.id, { nome: e.target.value })} />
-                            <input className="ez-cracha-funcao" value={f.funcao} placeholder="Função (ex.: Caixa)" list="ez-funcoes" aria-label="Função" onChange={(e) => mudarFunc(f.id, { funcao: e.target.value })} />
-                            {comSetor && (
-                              <input className="ez-cracha-funcao" value={f.setor} placeholder="Setor (ex.: Loja)" list="ez-setores" aria-label="Setor" onChange={(e) => mudarFunc(f.id, { setor: e.target.value })} />
-                            )}
-                          </div>
-                          <button type="button" className="ez-remover" aria-label={`Remover ${f.nome || `pessoa ${i + 1}`}`} onClick={() => remover(f.id)}>
-                            <X />
-                          </button>
-                        </div>
-                        <div className="ez-semana" role="group" aria-label="Folgas da semana">
-                          {DIAS.map((l, d) => {
-                            const aberto = doc.diasAbertos[d];
-                            return (
-                              <button
-                                key={l}
-                                type="button"
-                                className={!aberto ? 'is-fechado' : f.folgas[d] ? 'is-folga' : undefined}
-                                aria-pressed={f.folgas[d]}
-                                aria-label={`${DIAS_LONGOS[d]}: ${f.folgas[d] ? 'folga' : 'trabalha'}`}
-                                onClick={() => alternar(f.id, d)}
-                              >
-                                <small>{l}</small>
-                                {f.folgas[d] ? 'Folga' : 'Trab.'}
-                              </button>
-                            );
-                          })}
-                          <span className={`ez-contador ${n === 2 ? 'is-ok' : n < 2 ? 'is-erro' : 'is-atencao'}`}>
-                            {n === 2 ? <Check aria-hidden /> : null}
-                            {n} folga{n === 1 ? '' : 's'}
-                          </span>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ol>
-
-                <button type="button" className="ez-adicionar" onClick={adicionar}>
-                  <Plus aria-hidden /> Adicionar pessoa
+              <div className="ez-acoes-finais">
+                <button type="button" className="ez-btn is-ouro is-grande" onClick={() => window.print()}>
+                  <Download /> Baixar PDF
                 </button>
-                <label className="ez-toggle">
-                  <input type="checkbox" checked={comSetor} onChange={(e) => setComSetor(e.target.checked)} />
-                  <span>Separar por setor no documento (ex.: Loja, Fábrica)</span>
-                </label>
-
-                <div className="ez-passo-fim">
-                  <button type="button" className="ez-btn is-linha" onClick={() => irPara(0)}>
-                    <ArrowLeft /> Voltar
-                  </button>
-                  <button type="button" className="ez-btn is-gold" onClick={() => irPara(2)}>
-                    Próximo: baixar <ArrowRight />
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {passo === 2 && (
-              <div className="ez-passo">
-                <div className={`ez-veredito ${erros ? 'is-erro' : atencoes ? 'is-atencao' : 'is-ok'}`}>
-                  {erros ? <XCircle aria-hidden /> : atencoes ? <AlertTriangle aria-hidden /> : <CheckCircle2 aria-hidden />}
-                  <div>
-                    <strong>
-                      {erros ? `${erros} ${erros > 1 ? 'pontos' : 'ponto'} para corrigir` : atencoes ? 'Dentro das regras, com atenção' : 'Tudo dentro das regras'}
-                    </strong>
-                    <span>2 folgas por semana · até 42h · intervalo de 1h acima de 6h</span>
-                  </div>
-                </div>
-                {problemas.length > 0 && (
-                  <ul className="ez-avisos">
-                    {problemas.map((a, i) => (
-                      <li key={i} className={`is-${a.nivel}`}>
-                        <IconeAviso nivel={a.nivel} />
-                        {a.texto}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {semNome > 0 && (
-                  <p className="ez-lembrete">
-                    {semNome} {semNome === 1 ? 'pessoa está' : 'pessoas estão'} sem nome. Dá para preencher no passo 2 ou direto no documento.
-                  </p>
-                )}
-
-                <label className="ez-campo">
-                  <span>Quem assina o documento</span>
-                  <input value={doc.assinatura} onChange={(e) => mudar({ assinatura: e.target.value })} placeholder="Ex.: Diretoria, ou o nome do dono" />
-                </label>
-
-                <button type="button" className="ez-btn is-gold is-cheio is-grande" onClick={() => window.print()}>
-                  <Download /> BAIXAR PDF DA ESCALA
+                <button type="button" className="ez-btn is-linha is-grande" onClick={() => setLeadAberto(true)}>
+                  <MessageCircle /> Pedir revisão grátis
                 </button>
-                <p className="ez-nota">No celular, toque em “Salvar como PDF” na tela de impressão.</p>
-
-                <div className="ez-revisao">
-                  <div>
-                    <strong>Quer que um contador confira?</strong>
-                    <span>A WS revisa a sua escala com a convenção da sua categoria, sem custo.</span>
-                  </div>
-                  <button type="button" className="ez-btn is-linha" onClick={() => setLeadAberto(true)}>
-                    <MessageCircle /> Pedir revisão grátis
-                  </button>
-                </div>
-
-                <div className="ez-passo-fim">
-                  <button type="button" className="ez-btn is-linha" onClick={() => irPara(1)}>
-                    <ArrowLeft /> Voltar
-                  </button>
-                  <span />
-                </div>
               </div>
-            )}
-          </section>
-
-          <section className="ez-folha" aria-label="Documento">
-            <div className="ez-folha-topo ez-noprint">
-              <span className="ez-rotulo">PRÉVIA DO DOCUMENTO</span>
-              <span className={`ez-status ${erros ? 'is-erro' : atencoes ? 'is-atencao' : 'is-ok'}`}>
-                {erros ? <XCircle /> : atencoes ? <AlertTriangle /> : <CheckCircle2 />}
-                {erros ? 'Corrigir antes de baixar' : atencoes ? 'Com atenção' : 'Dentro das regras'}
-              </span>
-            </div>
-            <div className="ez-palco" ref={palcoRef}>
-              <div className="ez-papel-wrap" style={{ height: altura * escala }}>
-                <div className="ez-papel" ref={papelRef} style={{ transform: `scale(${escala})` }}>
-                  <Documento doc={doc} onToggle={alternar} onField={mudar} onFuncionario={mudarFunc} />
-                </div>
+              <div className="ez-acoes-menores">
+                <button type="button" className="ez-texto-btn" onClick={() => setVerPapel((v) => !v)}>
+                  {verPapel ? 'Esconder o papel' : 'Ver como fica o papel'}
+                </button>
+                <button type="button" className="ez-texto-btn" onClick={() => setDoc((d) => sugerirFolgas(d))}>
+                  <RefreshCw aria-hidden /> Sortear folgas de novo
+                </button>
               </div>
             </div>
-            <p className="ez-dica ez-noprint">
-              Toque em <b>Trabalha</b> ou <b>Folga</b> no documento para trocar o dia. Nomes e funções também dá para editar aqui.
-            </p>
-          </section>
-        </div>
+          )}
+
+          {etapa < 4 && (
+            <div className="ez-navegar">
+              {etapa > 0 ? (
+                <button type="button" className="ez-btn is-linha" onClick={() => irPara(etapa - 1)}>
+                  <ArrowLeft /> Voltar
+                </button>
+              ) : (
+                <span />
+              )}
+              <button type="button" className="ez-btn is-ouro is-grande" onClick={() => irPara(etapa + 1)} disabled={etapa === 2 && passou42}>
+                {etapa === 3 ? 'Ver minha escala' : 'Continuar'} <ArrowRight />
+              </button>
+            </div>
+          )}
+          {etapa === 4 && (
+            <div className="ez-navegar">
+              <button type="button" className="ez-btn is-linha" onClick={() => irPara(3)}>
+                <ArrowLeft /> Mudar respostas
+              </button>
+              <span />
+            </div>
+          )}
+        </section>
+
+        <section className={`ez-folha${etapa === 4 && verPapel ? '' : ' is-escondida'}`} aria-label="Documento">
+          <div className="ez-palco" ref={palcoRef}>
+            <div className="ez-papel-wrap" style={{ height: altura * escala }}>
+              <div className="ez-papel" ref={papelRef} style={{ transform: `scale(${escala})` }}>
+                <Documento doc={doc} onToggle={alternar} onField={mudar} onFuncionario={mudarFunc} />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <a className="ez-ajuda ez-noprint" href={WHATSAPP_AJUDA_ESCALA} target="_blank" rel="noreferrer">

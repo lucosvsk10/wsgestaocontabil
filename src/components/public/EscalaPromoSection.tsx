@@ -75,8 +75,10 @@ export default function EscalaPromoSection() {
 
         <div className="escala-promo-card">
           <div className="escala-promo-card-head">
-            <span>TESTE AGORA</span>
-            <strong>Sua escala em 2 cliques</strong>
+            <h3>
+              Teste agora <strong>gratuitamente</strong>
+            </h3>
+            <p>Sua escala em 2 cliques</p>
           </div>
           <div className="escala-promo-controls">
             <div className="escala-promo-field">
