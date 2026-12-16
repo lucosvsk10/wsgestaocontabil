@@ -32,18 +32,18 @@ create policy "escala leads public insert" on public.escala_leads
 drop policy if exists "escala leads admin read" on public.escala_leads;
 create policy "escala leads admin read" on public.escala_leads
   for select to authenticated
-  using (public.is_admin());
+  using (private.is_admin());
 
 drop policy if exists "escala leads admin update" on public.escala_leads;
 create policy "escala leads admin update" on public.escala_leads
   for update to authenticated
-  using (public.is_admin())
-  with check (public.is_admin());
+  using (private.is_admin())
+  with check (private.is_admin());
 
 drop policy if exists "escala leads admin delete" on public.escala_leads;
 create policy "escala leads admin delete" on public.escala_leads
   for delete to authenticated
-  using (public.is_admin());
+  using (private.is_admin());
 
 grant insert on public.escala_leads to anon, authenticated;
 grant select, update, delete on public.escala_leads to authenticated;
