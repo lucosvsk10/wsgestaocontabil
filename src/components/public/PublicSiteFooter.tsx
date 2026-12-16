@@ -17,7 +17,7 @@ const PublicSiteFooter = () => (
           <img src="/assets/ws-logo.png" alt="WS Gestão Contábil" />
           <p>Contabilidade próxima, tecnologia útil e decisões baseadas em números confiáveis.</p>
           <div className="public-footer-trust"><ShieldCheck /><span>Ambiente digital protegido<br /><small>Atendimento presencial e online</small></span></div>
-          <div className="public-footer-socials"><a href="https://www.instagram.com/wscontabil.co/" target="_blank" rel="noreferrer" aria-label="Instagram da WS"><Instagram /></a><a href="https://wa.me/5582999324884" target="_blank" rel="noreferrer" aria-label="WhatsApp da WS"><MessageCircle /></a></div>
+          <div className="public-footer-socials"><a href="https://www.instagram.com/contador.ws/" target="_blank" rel="noreferrer" aria-label="Instagram da WS"><Instagram /></a><a href="https://wa.me/5582999324884" target="_blank" rel="noreferrer" aria-label="WhatsApp da WS"><MessageCircle /></a></div>
         </div>
         <div><h2>WS Gestão</h2><nav aria-label="Institucional"><a href="/">Página inicial</a><a href="/#servicos">Serviços contábeis</a><a href="/#empresas">Empresas que confiam</a><a href="/#escritorio">Conheça o escritório</a><a href="/#duvidas">Dúvidas frequentes</a></nav></div>
         <div><h2>Soluções e conteúdo</h2><nav aria-label="Soluções e conteúdo"><Link to="/guias">Guias para empresas</Link><Link to="/simulacoes">Simulações</Link><Link to="/login">Área do cliente</Link></nav></div>

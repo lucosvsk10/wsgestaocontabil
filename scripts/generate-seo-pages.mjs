@@ -76,7 +76,7 @@ const organization = {
   image: `${site}/assets/ws-contador.webp`,
   email: 'contabilie2010@hotmail.com',
   telephone: '+55 82 99932-4884',
-  sameAs: ['https://www.instagram.com/wsgestao.contabil/'],
+  sameAs: ['https://www.instagram.com/contador.ws/'],
 };
 const localUnits = [
   {

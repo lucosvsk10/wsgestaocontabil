@@ -1,5 +1,5 @@
 export const WS_WHATSAPP = '5582999324884';
-export const WS_INSTAGRAM = '@wsgestao.contabil';
+export const WS_INSTAGRAM = '@contador.ws';
 
 export const whatsappCom = (texto: string) => `https://wa.me/${WS_WHATSAPP}?text=${encodeURIComponent(texto)}`;
 

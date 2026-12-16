@@ -112,7 +112,7 @@ const MobileNavbar = ({ isOpen, onClose, handleLogout, navigateToDashboard }: Mo
           
           {/* Instagram Link - Kept at the end */}
           <a 
-            href="https://www.instagram.com/wscontabil.co/" 
+            href="https://www.instagram.com/contador.ws/" 
             target="_blank" 
             rel="noopener noreferrer" 
             className="text-[#efc349] hover:text-[#d6a932] dark:text-gold dark:hover:text-gold-light text-xl transition-colors" 
