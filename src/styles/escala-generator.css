@@ -349,3 +349,23 @@ html.ez-html, html.ez-html body { overflow-x: clip !important; overflow-y: visib
   .ez-saiba-numeros { grid-template-columns: 1fr; }
   .ez-saiba-numeros li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--ez-borda); padding-bottom: 14px; }
 }
+
+/* Conteúdo de cada etapa centralizado no meio da tela */
+.ez-palco-etapa { text-align: center; }
+.ez-pergunta h2, .ez-pronto h2 { margin-left: auto; margin-right: auto; }
+.ez-ajuda-texto { margin-left: auto; margin-right: auto; }
+.ez-contador-grande, .ez-bonecos, .ez-rapidos { justify-content: center; }
+.ez-opcoes { max-width: 860px; margin-left: auto; margin-right: auto; }
+.ez-opcao { text-align: left; }
+.ez-dias-grandes { max-width: 860px; margin-left: auto; margin-right: auto; }
+.ez-horas-livres { max-width: 860px; margin-left: auto; margin-right: auto; text-align: left; }
+.ez-resultado { max-width: 860px; margin-left: auto; margin-right: auto; justify-content: center; }
+.ez-resultado span { margin-left: 0; }
+.ez-atalhos, .ez-achados, .ez-nomes, .ez-mais { max-width: 860px; margin-left: auto; margin-right: auto; text-align: left; }
+.ez-navegar { justify-content: center; }
+.ez-pronto-topo { justify-content: center; text-align: left; }
+.ez-quadro, .ez-veredito, .ez-final, .ez-acoes-finais { margin-left: auto; margin-right: auto; text-align: left; }
+.ez-acoes-menores { justify-content: center; }
+.ez-trilha { max-width: 860px; margin-left: auto; margin-right: auto; }
+.ez-progresso { max-width: 860px; margin-left: auto; margin-right: auto; }
+.ez-topo > .ez-sobre { text-align: center; }
