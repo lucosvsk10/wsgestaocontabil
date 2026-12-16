@@ -20,6 +20,7 @@ import { Link } from 'react-router-dom';
 import guides from '@/content/business-guides.json';
 import TrustedCompaniesSection from '@/components/public/TrustedCompaniesSection';
 import OfficeExperienceSection from '@/components/public/OfficeExperienceSection';
+import EscalaPromoSection from '@/components/public/EscalaPromoSection';
 import PublicSiteFooter from '@/components/public/PublicSiteFooter';
 import { useAuth } from '@/contexts/AuthContext';
 import '../styles/home-preview.css';
@@ -242,6 +243,9 @@ const HomePreview = () => {
             <a href="#servicos" onClick={() => setMenuOpen(false)}>
               SERVIÇOS
             </a>
+            <a href="#escala" onClick={() => setMenuOpen(false)}>
+              ESCALA 5X2
+            </a>
             <a href="#conteudos" onClick={() => setMenuOpen(false)}>
               CONTEÚDOS
             </a>
@@ -388,6 +392,8 @@ const HomePreview = () => {
             })}
           </div>
         </section>
+
+        <EscalaPromoSection />
 
         <TrustedCompaniesSection />
 
