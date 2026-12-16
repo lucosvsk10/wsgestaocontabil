@@ -1011,6 +1011,7 @@ export default function EscalaGeneratorPage() {
           </div>
           <div className="ez-saiba-links">
             <a className="ez-btn is-linha" href="/guias/escala-5x2-fim-da-6x1-o-que-muda">Ler o guia completo da escala 5x2 <ArrowRight /></a>
+            <a className="ez-btn is-linha" href="/guias/modelos-de-escala-5x2">Ver modelos prontos <ArrowRight /></a>
             <a className="ez-texto-btn" href={WHATSAPP_AJUDA_ESCALA} target="_blank" rel="noreferrer">Prefere que a WS faça a escala e a folha? Fale com a gente</a>
           </div>
         </section>
