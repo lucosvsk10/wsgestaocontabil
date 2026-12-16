@@ -1,0 +1,63 @@
+/* Faixa temporária no topo da home e destaque do link da escala 5x2 na navbar. */
+.ws-faixa {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40;
+  display: flex; align-items: center; height: 40px;
+  background: #efc449; color: #061328; overflow: hidden;
+}
+.ws-faixa::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -30%; width: 22%;
+  transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  animation: ws-faixa-brilho 4.5s ease-in-out infinite; pointer-events: none;
+}
+@keyframes ws-faixa-brilho { 0%, 55% { left: -30%; } 100% { left: 130%; } }
+.ws-faixa-link {
+  display: flex; flex: 1; min-width: 0; height: 100%; align-items: center; justify-content: center; gap: 14px;
+  padding: 0 52px 0 16px; color: #061328 !important; font-family: 'Poppins', 'Inter', sans-serif; font-size: 14.5px; text-decoration: none;
+}
+.ws-faixa-selo {
+  display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; padding: 3px 9px; border-radius: 3px;
+  background: #061328; color: #efc449; font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
+}
+.ws-faixa-selo i { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #6fe0ad; }
+.ws-faixa-selo i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #6fe0ad; animation: ws-pulso 1.4s ease-out infinite; }
+@keyframes ws-pulso { from { transform: scale(1); opacity: .85; } to { transform: scale(3); opacity: 0; } }
+.ws-faixa-texto { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ws-faixa-texto strong { font-weight: 600; }
+.ws-faixa-cta { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ws-faixa-cta svg { width: 16px; height: 16px; transition: transform .2s ease; }
+.ws-faixa-link:hover .ws-faixa-cta svg { transform: translateX(3px); }
+.ws-faixa-fechar {
+  position: absolute; right: 8px; top: 50%; z-index: 1; display: grid; width: 30px; height: 30px; place-items: center;
+  border: 0; border-radius: 3px; background: transparent; color: #061328; cursor: pointer; transform: translateY(-50%);
+}
+.ws-faixa-fechar:hover { background: rgba(6,19,40,.1); }
+.ws-faixa-fechar svg { width: 18px; height: 18px; }
+.preview-navbar-wrap.com-faixa { margin-top: 40px; }
+
+/* Link ESCALA 5X2 com selo pulsante */
+.preview-nav-links > a.ws-nav-destaque { position: relative; display: inline-flex; align-items: center; gap: .5em; color: #efc449; }
+.ws-nav-gratis {
+  position: relative; display: inline-block; padding: .22em .5em; border-radius: 3px;
+  background: #efc449; color: #061328; font-size: .62em; font-weight: 800; letter-spacing: .08em; line-height: 1.2;
+  animation: ws-gratis 2s ease-in-out infinite;
+}
+@keyframes ws-gratis {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,196,73,.65); }
+  50% { box-shadow: 0 0 0 6px rgba(239,196,73,0); }
+}
+
+@media (max-width: 760px) {
+  .ws-faixa { height: 46px; }
+  .ws-faixa-link { justify-content: flex-start; gap: 10px; padding-right: 44px; font-size: 13px; }
+  .ws-faixa-texto { white-space: normal; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .ws-faixa-texto strong { display: none; }
+  .ws-faixa-cta { display: none; }
+  .preview-navbar-wrap.com-faixa { margin-top: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-faixa::after, .ws-faixa-selo i::after, .ws-nav-gratis { animation: none; }
+}
+@media print { .ws-faixa { display: none !important; } }
+@media (max-width: 760px) {
+  .home-preview:has(.ws-faixa) .preview-hero { margin-top: 46px; }
+}

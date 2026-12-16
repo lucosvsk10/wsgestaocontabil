@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-const SITE_URL = 'https://www.wsgestaocontabil.com';
+const SITE_URL = 'https://wsgestaocontabil.com';
 const publicMetadata: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'Contabilidade em Major Isidoro e Palmeira dos Índios | WS',
@@ -10,6 +10,10 @@ const publicMetadata: Record<string, { title: string; description: string }> = {
   '/guias': {
     title: 'Guias para abrir e administrar uma empresa | WS Gestão Contábil',
     description: 'Guias práticos sobre abertura de empresa, custos, fluxo de caixa e organização financeira para empreendedores e gestores.',
+  },
+  '/escala-5x2': {
+    title: 'Escala 5x2 grátis: gerador online da nova escala (42h) | WS',
+    description: 'Monte a escala 5x2 da sua empresa grátis e sem cadastro: 2 folgas por semana, até 42h, rodízio de domingo e PDF pronto para imprimir e assinar.',
   },
   '/emissor-fiscal': {
     title: 'Emissor Fiscal WS: emissão ilimitada por R$ 69/mês',
