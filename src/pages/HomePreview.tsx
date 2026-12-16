@@ -12,7 +12,6 @@ import {
   Receipt,
   ShieldCheck,
   Target,
-  UserRound,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -22,7 +21,7 @@ import TrustedCompaniesSection from '@/components/public/TrustedCompaniesSection
 import OfficeExperienceSection from '@/components/public/OfficeExperienceSection';
 import EscalaPromoSection from '@/components/public/EscalaPromoSection';
 import PublicSiteFooter from '@/components/public/PublicSiteFooter';
-import { useAuth } from '@/contexts/AuthContext';
+import SiteNavbar from '@/components/public/SiteNavbar';
 import '../styles/home-preview.css';
 import '../styles/public-content.css';
 import '../styles/home-clients.css';
@@ -181,8 +180,6 @@ const heroMessages = [
 ];
 
 const HomePreview = () => {
-  const { user } = useAuth();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
   const [founderOpen, setFounderOpen] = useState(false);
   const founderRef = useRef<HTMLDivElement>(null);
@@ -223,50 +220,7 @@ const HomePreview = () => {
 
   return (
     <div className="home-preview">
-      <header className="preview-navbar-wrap">
-        <nav className="preview-navbar" aria-label="Navegação principal">
-          <a className="preview-brand" href="#inicio" aria-label="WS Gestão Contábil — início">
-            <img src="/assets/ws-logo.png" alt="WS Gestão Contábil" />
-          </a>
-          <button
-            className="preview-mobile-toggle"
-            type="button"
-            aria-label="Abrir menu"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen(open => !open)}
-          >
-            <span />
-            <span />
-            <span />
-          </button>
-          <div className={`preview-nav-links ${menuOpen ? 'is-open' : ''}`}>
-            <a href="#servicos" onClick={() => setMenuOpen(false)}>
-              SERVIÇOS
-            </a>
-            <a href="#escala" onClick={() => setMenuOpen(false)}>
-              ESCALA 5X2
-            </a>
-            <a href="#conteudos" onClick={() => setMenuOpen(false)}>
-              CONTEÚDOS
-            </a>
-            <a href="#escritorio" onClick={() => setMenuOpen(false)}>
-              ESCRITÓRIO
-            </a>
-            <a href="#duvidas" onClick={() => setMenuOpen(false)}>
-              DÚVIDAS
-            </a>
-            {user ? (
-              <Link className="preview-login" to="/dashboard">
-                <UserRound size={19} /> MINHA CONTA
-              </Link>
-            ) : (
-              <Link className="preview-login" to="/login">
-                <UserRound size={19} /> LOGIN
-              </Link>
-            )}
-          </div>
-        </nav>
-      </header>
+      <SiteNavbar naHome />
 
       <main>
         <section id="inicio" className="preview-hero preview-section">
