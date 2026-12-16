@@ -1,5 +1,81 @@
 [
   {
+    "slug": "escala-5x2-fim-da-6x1-o-que-muda",
+    "eyebrow": "Escala 5x2",
+    "title": "Escala 5x2: o que muda com o fim da 6x1 e como montar a da sua empresa",
+    "description": "Duas folgas por semana, 42 horas desde 16/12/2026 e 40 horas em 2027. Veja as regras da EC 141, como fica o domingo, a folha e monte a escala grátis.",
+    "readingTime": "8 min de leitura",
+    "publishedAt": "2026-12-16",
+    "heroImage": "/assets/guias/escala-5x2-capa.webp",
+    "heroImageAlt": "Semana de trabalho na escala 5x2: cinco dias de trabalho e duas folgas destacadas em dourado",
+    "contentImage": "/assets/guias/escala-5x2-gerador.webp",
+    "contentImageAlt": "Gerador de escala 5x2 da WS mostrando as folgas de cada funcionário e quantas pessoas trabalham por dia",
+    "ctaTitle": "Monte a escala 5x2 da sua empresa em 2 minutos.",
+    "ctaText": "O gerador gratuito da WS distribui as folgas, confere as 42 horas e entrega o documento pronto para imprimir e assinar. Sem cadastro.",
+    "ctaHref": "/escala-5x2?utm_source=guia&utm_medium=cta",
+    "ctaLabel": "Abrir o gerador grátis",
+    "intro": "A escala 6x1 acabou. Desde 16 de dezembro de 2026, todo funcionário com carteira assinada tem direito a duas folgas remuneradas por semana e a jornada máxima caiu de 44 para 42 horas. Este guia mostra, em linguagem direta, o que a lei mudou, o que a sua empresa precisa ajustar agora e como montar a nova escala sem bagunçar o atendimento.",
+    "sections": [
+      {
+        "title": "1. O que a Emenda Constitucional 141 mudou",
+        "paragraphs": [
+          "A Emenda Constitucional nº 141, publicada em 16 de outubro de 2026, alterou o artigo 7º da Constituição. O descanso semanal remunerado passou de um para dois dias, sendo um deles de preferência no domingo. A regra vale desde 16 de dezembro de 2026 e alcança também os contratos que já existiam.",
+          "A jornada caiu em duas etapas: até 42 horas semanais de 16/12/2026 a 15/12/2027, e até 40 horas a partir de 16/12/2027. A emenda proíbe qualquer redução de salário por causa disso, inclusive do piso da categoria. Cláusulas de convenção ou acordo coletivo que contrariem as novas regras perderam efeito."
+        ]
+      },
+      {
+        "title": "2. As folgas não precisam ser no sábado e no domingo",
+        "paragraphs": [
+          "As duas folgas de 24 horas podem cair em quaisquer dias da semana e não precisam ser seguidas. O que não pode é trabalhar mais de seis dias consecutivos sem descanso. Para quem abre todos os dias, o caminho é o rodízio: cada pessoa folga em dias diferentes dos colegas.",
+          "O domingo continua tendo regra própria. Segundo a Portaria MTE nº 2.041/2026, no comércio em geral a folga precisa coincidir com o domingo pelo menos uma vez a cada três semanas; nas demais atividades, uma vez a cada quatro. Para mulheres que trabalham aos domingos, vale o revezamento quinzenal do artigo 386 da CLT. Quem funciona aos domingos deve manter uma escala mensal de revezamento."
+        ]
+      },
+      {
+        "title": "3. Quantas horas por dia: 8h ou 8h24?",
+        "paragraphs": [
+          "A Constituição manteve o limite de 8 horas por dia. Só que 42 horas divididas em cinco dias dão 8 horas e 24 minutos. Pela emenda, essa ampliação diária depende de convenção ou acordo coletivo.",
+          "Em 12 de novembro de 2026, uma decisão liminar do ministro Flávio Dino, no STF, permitiu que empresas sem norma coletiva cumpram as 42 horas em cinco jornadas de até 8h24, sem pagar hora extra pelos 24 minutos, até 15/12/2027. A decisão é provisória e ainda será julgada pelo plenário. Na dúvida, o caminho mais seguro é 8 horas por dia, 40 horas na semana, que já atende às duas etapas."
+        ]
+      },
+      {
+        "title": "4. A folha também muda: hora mais cara",
+        "paragraphs": [
+          "Com menos horas no mês, o valor da hora sobe. O divisor usado para calcular o salário-hora passou de 220 para 210 em 16/12/2026 e cai para 200 em 16/12/2027. Num salário de R$ 3.000, a hora normal vai de R$ 13,64 para R$ 14,29 agora e para R$ 15,00 em 2027. Hora extra, adicional noturno e descontos de falta acompanham esse novo valor.",
+          "Por isso, mudar a escala sem revisar a folha é o erro mais comum desta transição. Horas extras calculadas no divisor antigo geram diferença a pagar e passivo trabalhista."
+        ]
+      },
+      {
+        "title": "5. Como montar a escala 5x2 em 4 passos",
+        "paragraphs": [
+          "Primeiro, liste quem trabalha e a função de cada pessoa. Depois, defina em que dias a empresa abre e o horário de expediente, já contando o intervalo de almoço. Em seguida, distribua as duas folgas de cada pessoa de forma que nenhum dia fique descoberto. Por fim, imprima a escala, colha as assinaturas e deixe uma cópia visível para a equipe.",
+          "O gerador gratuito da WS faz esse trabalho por você: em cinco telas você informa a equipe, os dias, o horário e os nomes (dá para puxar os nomes do PDF do relógio de ponto), e ele devolve a escala pronta, com quantas pessoas trabalham em cada dia e o documento para assinar."
+        ]
+      },
+      {
+        "title": "6. Micro e pequenas empresas",
+        "paragraphs": [
+          "A emenda permite que uma lei complementar crie medidas de transição para MEI, microempresas e empresas de pequeno porte, desde que mantenham o nível de emprego. Essa lei ainda não existe. Na mesma decisão de novembro, o STF pediu ao Congresso que regulamente o tema em até 180 dias, mas não deu prazo extra nem dispensa: as duas folgas e o limite de 42 horas já valem para todas as empresas."
+        ]
+      },
+      {
+        "title": "7. Onde a WS ajuda",
+        "paragraphs": [
+          "A WS Gestão Contábil acompanha a transição completa: revisa a escala, recalcula a folha com o novo divisor, ajusta horas extras e descanso remunerado, atualiza contratos e orienta o controle de ponto. Atendemos empresas de Palmeira dos Índios, Major Isidoro e região. Se preferir, monte a escala no gerador e envie para a gente revisar de graça."
+        ]
+      }
+    ],
+    "checklist": [
+      "Garantir 2 folgas por semana para cada funcionário, nunca mais de 6 dias seguidos de trabalho.",
+      "Conferir o limite de 42 horas semanais (40 horas a partir de 16/12/2027).",
+      "Organizar o rodízio de domingo: a cada 3 semanas no comércio, a cada 4 nas demais atividades.",
+      "Recalcular a folha com o divisor 210 e revisar horas extras.",
+      "Manter o salário: a redução de jornada não permite reduzir remuneração.",
+      "Imprimir a escala, colher assinaturas e ajustar o ponto eletrônico."
+    ],
+    "sourceUrl": "https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm",
+    "sourceLabel": "Emenda Constitucional nº 141/2026 (Planalto)"
+  },
+  {
     "slug": "como-comecar-um-negocio",
     "eyebrow": "Primeiros passos",
     "title": "Como começar um negócio do zero: um guia prático",
@@ -13,14 +89,47 @@
     "ctaText": "A WS analisa atividade, endereço, custos e estrutura antes do registro para evitar decisões que dão trabalho para corrigir depois.",
     "intro": "Começar bem não significa prever tudo. Significa testar a ideia, entender de onde virá a receita e tomar as primeiras decisões sem criar uma estrutura maior do que o negócio precisa.",
     "sections": [
-      { "title": "1. Defina o problema antes da empresa", "paragraphs": ["Explique em uma frase qual problema você resolve, para quem e por que sua solução merece ser escolhida. Se essa frase ainda estiver confusa, converse com possíveis clientes antes de investir em marca, estoque ou ponto comercial.", "Registre as respostas mais frequentes. Elas ajudam a ajustar a oferta, o preço e o canal de venda com base em sinais reais, não apenas em expectativa."] },
-      { "title": "2. Faça uma conta simples de viabilidade", "paragraphs": ["Liste o investimento inicial, os custos mensais e quanto sobra de cada venda depois dos custos diretamente ligados a ela. A partir disso, estime quantas vendas são necessárias para o negócio pagar a própria operação.", "Trabalhe com três cenários: conservador, provável e otimista. O cenário conservador mostra quanto fôlego financeiro será necessário até a receita ganhar consistência."] },
-      { "title": "3. Escolha a estrutura certa", "paragraphs": ["Atividade, endereço, participação de sócios e projeção de faturamento influenciam o formato da empresa e suas obrigações. Antes do registro, valide a viabilidade do endereço e as licenças exigidas para a atividade.", "A Redesim organiza a abertura em etapas de viabilidade, inscrição e licenciamento. As exigências podem mudar conforme o município e o tipo de atividade."] },
-      { "title": "4. Prepare os primeiros 30 dias", "paragraphs": ["Separe uma conta para o negócio, defina como vendas e despesas serão registradas e crie uma rotina semanal de conferência. Também deixe claro quem aprova pagamentos, emite documentos e acompanha vencimentos.", "Uma operação pequena com processos simples e consistentes costuma ser mais segura do que uma estrutura sofisticada que ninguém atualiza."] }
+      {
+        "title": "1. Defina o problema antes da empresa",
+        "paragraphs": [
+          "Explique em uma frase qual problema você resolve, para quem e por que sua solução merece ser escolhida. Se essa frase ainda estiver confusa, converse com possíveis clientes antes de investir em marca, estoque ou ponto comercial.",
+          "Registre as respostas mais frequentes. Elas ajudam a ajustar a oferta, o preço e o canal de venda com base em sinais reais, não apenas em expectativa."
+        ]
+      },
+      {
+        "title": "2. Faça uma conta simples de viabilidade",
+        "paragraphs": [
+          "Liste o investimento inicial, os custos mensais e quanto sobra de cada venda depois dos custos diretamente ligados a ela. A partir disso, estime quantas vendas são necessárias para o negócio pagar a própria operação.",
+          "Trabalhe com três cenários: conservador, provável e otimista. O cenário conservador mostra quanto fôlego financeiro será necessário até a receita ganhar consistência."
+        ]
+      },
+      {
+        "title": "3. Escolha a estrutura certa",
+        "paragraphs": [
+          "Atividade, endereço, participação de sócios e projeção de faturamento influenciam o formato da empresa e suas obrigações. Antes do registro, valide a viabilidade do endereço e as licenças exigidas para a atividade.",
+          "A Redesim organiza a abertura em etapas de viabilidade, inscrição e licenciamento. As exigências podem mudar conforme o município e o tipo de atividade."
+        ]
+      },
+      {
+        "title": "4. Prepare os primeiros 30 dias",
+        "paragraphs": [
+          "Separe uma conta para o negócio, defina como vendas e despesas serão registradas e crie uma rotina semanal de conferência. Também deixe claro quem aprova pagamentos, emite documentos e acompanha vencimentos.",
+          "Uma operação pequena com processos simples e consistentes costuma ser mais segura do que uma estrutura sofisticada que ninguém atualiza."
+        ]
+      }
     ],
-    "checklist": ["Problema e público definidos", "Oferta testada com possíveis clientes", "Custos e meta mínima de vendas calculados", "Atividade, endereço e licenças verificados", "Rotina financeira dos primeiros 30 dias preparada"],
+    "checklist": [
+      "Problema e público definidos",
+      "Oferta testada com possíveis clientes",
+      "Custos e meta mínima de vendas calculados",
+      "Atividade, endereço e licenças verificados",
+      "Rotina financeira dos primeiros 30 dias preparada"
+    ],
     "sourceLabel": "Redesim — Abrir CNPJ",
-    "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj"
+    "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "quanto-custa-abrir-empresa",
@@ -36,14 +145,47 @@
     "ctaText": "Converse com a WS antes de assumir despesas. A equipe ajuda a mapear abertura, operação, tributos e capital de giro conforme sua atividade.",
     "intro": "O custo de uma empresa não termina no registro. Endereço, licenças, operação, impostos e capital de giro mudam conforme atividade, cidade e porte. Por isso, a pergunta mais útil é: quais custos existirão no meu caso?",
     "sections": [
-      { "title": "1. Custos de abertura", "paragraphs": ["Considere taxas de registro, eventuais licenças, certificado digital quando aplicável e apoio profissional. Alguns processos podem ser gratuitos, mas isso não elimina custos específicos da atividade ou do município.", "O endereço também pode exigir adequações ou autorizações. Confirme a viabilidade antes de assumir aluguel ou comprar equipamentos."] },
-      { "title": "2. Custos mensais fixos", "paragraphs": ["Aluguel, internet, sistemas, contabilidade, salários e contratos recorrentes existem mesmo em meses de venda menor. Liste cada item e sua data de vencimento para visualizar o compromisso mensal mínimo.", "Inclua uma reserva para manutenção, reposições e despesas sazonais. O orçamento fica mais realista quando considera o que não acontece todo mês, mas inevitavelmente acontece."] },
-      { "title": "3. Custos variáveis e tributos", "paragraphs": ["Taxas de venda, frete, matéria-prima, comissões e impostos variam com a operação. Eles precisam ser incorporados ao preço, porque faturamento alto não garante margem saudável.", "A forma de tributação depende da atividade, do faturamento e de outros fatores. Uma simulação antes da abertura reduz o risco de escolher uma estrutura inadequada."] },
-      { "title": "4. Capital de giro", "paragraphs": ["O caixa precisa sustentar o intervalo entre pagar fornecedores e receber clientes. Calcule por quanto tempo a empresa consegue operar se as vendas demorarem mais do que o esperado.", "Evite usar todo o investimento em reforma, estoque ou equipamentos. Sem caixa para o começo da operação, um negócio promissor pode ficar sem margem de decisão."] }
+      {
+        "title": "1. Custos de abertura",
+        "paragraphs": [
+          "Considere taxas de registro, eventuais licenças, certificado digital quando aplicável e apoio profissional. Alguns processos podem ser gratuitos, mas isso não elimina custos específicos da atividade ou do município.",
+          "O endereço também pode exigir adequações ou autorizações. Confirme a viabilidade antes de assumir aluguel ou comprar equipamentos."
+        ]
+      },
+      {
+        "title": "2. Custos mensais fixos",
+        "paragraphs": [
+          "Aluguel, internet, sistemas, contabilidade, salários e contratos recorrentes existem mesmo em meses de venda menor. Liste cada item e sua data de vencimento para visualizar o compromisso mensal mínimo.",
+          "Inclua uma reserva para manutenção, reposições e despesas sazonais. O orçamento fica mais realista quando considera o que não acontece todo mês, mas inevitavelmente acontece."
+        ]
+      },
+      {
+        "title": "3. Custos variáveis e tributos",
+        "paragraphs": [
+          "Taxas de venda, frete, matéria-prima, comissões e impostos variam com a operação. Eles precisam ser incorporados ao preço, porque faturamento alto não garante margem saudável.",
+          "A forma de tributação depende da atividade, do faturamento e de outros fatores. Uma simulação antes da abertura reduz o risco de escolher uma estrutura inadequada."
+        ]
+      },
+      {
+        "title": "4. Capital de giro",
+        "paragraphs": [
+          "O caixa precisa sustentar o intervalo entre pagar fornecedores e receber clientes. Calcule por quanto tempo a empresa consegue operar se as vendas demorarem mais do que o esperado.",
+          "Evite usar todo o investimento em reforma, estoque ou equipamentos. Sem caixa para o começo da operação, um negócio promissor pode ficar sem margem de decisão."
+        ]
+      }
     ],
-    "checklist": ["Taxas e licenças locais verificadas", "Custos fixos mensais listados", "Custos variáveis incorporados ao preço", "Tributação simulada para a atividade", "Capital de giro reservado"],
+    "checklist": [
+      "Taxas e licenças locais verificadas",
+      "Custos fixos mensais listados",
+      "Custos variáveis incorporados ao preço",
+      "Tributação simulada para a atividade",
+      "Capital de giro reservado"
+    ],
     "sourceLabel": "Portal Gov.br — Consulta de viabilidade",
-    "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj/viabilidade"
+    "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj/viabilidade",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "organizar-financas-da-empresa",
@@ -59,14 +201,47 @@
     "ctaText": "A WS pode estruturar uma rotina financeira simples para você acompanhar entradas, vencimentos e decisões sem perder o controle da operação.",
     "intro": "Organização financeira não começa com uma planilha perfeita. Começa quando cada movimentação tem origem, destino e responsável claros — e quando o dono consegue responder quanto entrou, quanto saiu e o que vence em seguida.",
     "sections": [
-      { "title": "1. Separe empresa e pessoa física", "paragraphs": ["Use contas e cartões diferentes para impedir que despesas pessoais distorçam o resultado do negócio. Defina uma retirada planejada para os sócios e evite transferências sem identificação.", "Essa separação melhora a leitura do caixa e facilita a conferência de documentos, pagamentos e resultados."] },
-      { "title": "2. Registre o caixa todos os dias", "paragraphs": ["Anote entradas e saídas por categoria, forma de pagamento, data e competência. O registro diário reduz esquecimentos e permite enxergar despesas que parecem pequenas isoladamente.", "Concilie os registros com banco, cartões e dinheiro em espécie. O saldo do sistema deve explicar o saldo real."] },
-      { "title": "3. Olhe para frente", "paragraphs": ["Além do que já aconteceu, mantenha uma projeção das próximas semanas. Inclua recebimentos prováveis, impostos, folha, fornecedores e demais compromissos.", "A projeção mostra antecipadamente quando o caixa pode apertar e dá tempo para renegociar prazos, ajustar compras ou acelerar cobranças."] },
-      { "title": "4. Crie uma reunião mensal com os números", "paragraphs": ["Reserve um horário para comparar vendas, margem, despesas, inadimplência e caixa. Registre decisões e responsáveis, para que a análise produza mudança na operação.", "Poucos indicadores acompanhados todos os meses são mais úteis do que muitos relatórios sem continuidade."] }
+      {
+        "title": "1. Separe empresa e pessoa física",
+        "paragraphs": [
+          "Use contas e cartões diferentes para impedir que despesas pessoais distorçam o resultado do negócio. Defina uma retirada planejada para os sócios e evite transferências sem identificação.",
+          "Essa separação melhora a leitura do caixa e facilita a conferência de documentos, pagamentos e resultados."
+        ]
+      },
+      {
+        "title": "2. Registre o caixa todos os dias",
+        "paragraphs": [
+          "Anote entradas e saídas por categoria, forma de pagamento, data e competência. O registro diário reduz esquecimentos e permite enxergar despesas que parecem pequenas isoladamente.",
+          "Concilie os registros com banco, cartões e dinheiro em espécie. O saldo do sistema deve explicar o saldo real."
+        ]
+      },
+      {
+        "title": "3. Olhe para frente",
+        "paragraphs": [
+          "Além do que já aconteceu, mantenha uma projeção das próximas semanas. Inclua recebimentos prováveis, impostos, folha, fornecedores e demais compromissos.",
+          "A projeção mostra antecipadamente quando o caixa pode apertar e dá tempo para renegociar prazos, ajustar compras ou acelerar cobranças."
+        ]
+      },
+      {
+        "title": "4. Crie uma reunião mensal com os números",
+        "paragraphs": [
+          "Reserve um horário para comparar vendas, margem, despesas, inadimplência e caixa. Registre decisões e responsáveis, para que a análise produza mudança na operação.",
+          "Poucos indicadores acompanhados todos os meses são mais úteis do que muitos relatórios sem continuidade."
+        ]
+      }
     ],
-    "checklist": ["Contas pessoais e empresariais separadas", "Entradas e saídas registradas diariamente", "Conciliação bancária em dia", "Próximos vencimentos projetados", "Revisão mensal dos números agendada"],
+    "checklist": [
+      "Contas pessoais e empresariais separadas",
+      "Entradas e saídas registradas diariamente",
+      "Conciliação bancária em dia",
+      "Próximos vencimentos projetados",
+      "Revisão mensal dos números agendada"
+    ],
     "sourceLabel": "Banco Central — Caderno de Educação Financeira",
-    "sourceUrl": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf"
+    "sourceUrl": "https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Cuidando_do_seu_dinheiro_Gestao_de_Financas_Pessoais/caderno_cidadania_financeira.pdf",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "mei-ou-microempresa",
@@ -82,14 +257,47 @@
     "ctaText": "A WS compara atividade, faturamento esperado e operação antes de indicar a estrutura mais coerente para o seu momento.",
     "intro": "MEI e Microempresa não são apenas nomes diferentes. Cada formato atende a um perfil de operação, e a melhor escolha depende de atividade, faturamento, equipe e de como o negócio pretende crescer.",
     "sections": [
-      { "title": "1. Comece pela atividade", "paragraphs": ["Nem toda ocupação pode ser registrada como MEI. Confira se a atividade exercida aparece na lista permitida e se ela representa de verdade o que será vendido ou prestado.", "Quando a atividade não se enquadra ou a empresa terá operações mais complexas, a Microempresa pode oferecer uma estrutura mais adequada desde o início."] },
-      { "title": "2. Projete faturamento e equipe", "paragraphs": ["Olhe para os próximos doze meses, não apenas para o primeiro mês. Considere contratos em negociação, sazonalidade e a possibilidade de contratar pessoas.", "Uma escolha feita somente para pagar menos agora pode gerar uma mudança apressada quando o negócio ultrapassar limites ou precisar ampliar a equipe."] },
-      { "title": "3. Entenda obrigações e custos", "paragraphs": ["O MEI possui recolhimento simplificado, enquanto uma Microempresa pode ter cálculo tributário e obrigações que variam conforme atividade e regime.", "Compare o custo total da operação, incluindo contabilidade, emissão de documentos, licenças e organização administrativa."] },
-      { "title": "4. Planeje a transição", "paragraphs": ["Se o negócio começou como MEI, acompanhe faturamento e atividades ao longo do ano. A transição planejada evita decisões de última hora e mantém a empresa regular.", "Guarde documentos e mantenha o movimento financeiro organizado para que a mudança de enquadramento seja baseada em dados confiáveis."] }
+      {
+        "title": "1. Comece pela atividade",
+        "paragraphs": [
+          "Nem toda ocupação pode ser registrada como MEI. Confira se a atividade exercida aparece na lista permitida e se ela representa de verdade o que será vendido ou prestado.",
+          "Quando a atividade não se enquadra ou a empresa terá operações mais complexas, a Microempresa pode oferecer uma estrutura mais adequada desde o início."
+        ]
+      },
+      {
+        "title": "2. Projete faturamento e equipe",
+        "paragraphs": [
+          "Olhe para os próximos doze meses, não apenas para o primeiro mês. Considere contratos em negociação, sazonalidade e a possibilidade de contratar pessoas.",
+          "Uma escolha feita somente para pagar menos agora pode gerar uma mudança apressada quando o negócio ultrapassar limites ou precisar ampliar a equipe."
+        ]
+      },
+      {
+        "title": "3. Entenda obrigações e custos",
+        "paragraphs": [
+          "O MEI possui recolhimento simplificado, enquanto uma Microempresa pode ter cálculo tributário e obrigações que variam conforme atividade e regime.",
+          "Compare o custo total da operação, incluindo contabilidade, emissão de documentos, licenças e organização administrativa."
+        ]
+      },
+      {
+        "title": "4. Planeje a transição",
+        "paragraphs": [
+          "Se o negócio começou como MEI, acompanhe faturamento e atividades ao longo do ano. A transição planejada evita decisões de última hora e mantém a empresa regular.",
+          "Guarde documentos e mantenha o movimento financeiro organizado para que a mudança de enquadramento seja baseada em dados confiáveis."
+        ]
+      }
     ],
-    "checklist": ["Atividade conferida na lista permitida", "Faturamento de doze meses projetado", "Necessidade de contratação avaliada", "Custos e obrigações comparados", "Cenário de crescimento discutido com um contador"],
+    "checklist": [
+      "Atividade conferida na lista permitida",
+      "Faturamento de doze meses projetado",
+      "Necessidade de contratação avaliada",
+      "Custos e obrigações comparados",
+      "Cenário de crescimento discutido com um contador"
+    ],
     "sourceLabel": "Portal do Empreendedor — Quero ser MEI",
-    "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei"
+    "sourceUrl": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor/quero-ser-mei",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "como-trocar-de-contador",
@@ -105,14 +313,47 @@
     "ctaText": "A WS faz uma avaliação inicial da empresa e orienta a transição para reduzir lacunas de documentos, acessos e obrigações.",
     "intro": "Trocar de contador é uma decisão de gestão. Quando a transição tem datas, documentos e responsáveis definidos, a empresa preserva a continuidade das rotinas e começa a nova relação com mais clareza.",
     "sections": [
-      { "title": "1. Entenda o motivo da mudança", "paragraphs": ["Liste o que precisa melhorar: prazo de resposta, relatórios, orientação, tecnologia ou atendimento. Isso ajuda a escolher um novo parceiro com critérios objetivos.", "Antes de decidir, revise o contrato atual e as condições de encerramento para respeitar os compromissos já assumidos."] },
-      { "title": "2. Defina uma data de corte", "paragraphs": ["Escolha a competência em que a nova contabilidade assumirá e registre quem entregará cada obrigação durante a transição.", "Evite uma troca sem data clara, especialmente perto de vencimentos relevantes, fechamento de folha ou entrega de declarações."] },
-      { "title": "3. Organize documentos e acessos", "paragraphs": ["Reúna livros, relatórios, folhas, guias, certificados, procurações, contratos e comprovantes. Os acessos devem ser transferidos por canais seguros.", "Peça uma relação formal do material entregue e confira se existem pendências ou parcelamentos que precisam de acompanhamento."] },
-      { "title": "4. Faça uma conferência inicial", "paragraphs": ["A nova contabilidade deve validar cadastros, regime tributário, situação fiscal, saldos e obrigações em andamento.", "Essa conferência cria um ponto de partida confiável e permite priorizar correções sem interromper a operação."] }
+      {
+        "title": "1. Entenda o motivo da mudança",
+        "paragraphs": [
+          "Liste o que precisa melhorar: prazo de resposta, relatórios, orientação, tecnologia ou atendimento. Isso ajuda a escolher um novo parceiro com critérios objetivos.",
+          "Antes de decidir, revise o contrato atual e as condições de encerramento para respeitar os compromissos já assumidos."
+        ]
+      },
+      {
+        "title": "2. Defina uma data de corte",
+        "paragraphs": [
+          "Escolha a competência em que a nova contabilidade assumirá e registre quem entregará cada obrigação durante a transição.",
+          "Evite uma troca sem data clara, especialmente perto de vencimentos relevantes, fechamento de folha ou entrega de declarações."
+        ]
+      },
+      {
+        "title": "3. Organize documentos e acessos",
+        "paragraphs": [
+          "Reúna livros, relatórios, folhas, guias, certificados, procurações, contratos e comprovantes. Os acessos devem ser transferidos por canais seguros.",
+          "Peça uma relação formal do material entregue e confira se existem pendências ou parcelamentos que precisam de acompanhamento."
+        ]
+      },
+      {
+        "title": "4. Faça uma conferência inicial",
+        "paragraphs": [
+          "A nova contabilidade deve validar cadastros, regime tributário, situação fiscal, saldos e obrigações em andamento.",
+          "Essa conferência cria um ponto de partida confiável e permite priorizar correções sem interromper a operação."
+        ]
+      }
     ],
-    "checklist": ["Contrato atual revisado", "Data de corte definida", "Responsáveis por cada obrigação registrados", "Documentos e acessos conferidos", "Diagnóstico inicial agendado"],
+    "checklist": [
+      "Contrato atual revisado",
+      "Data de corte definida",
+      "Responsáveis por cada obrigação registrados",
+      "Documentos e acessos conferidos",
+      "Diagnóstico inicial agendado"
+    ],
     "sourceLabel": "Conselho Federal de Contabilidade",
-    "sourceUrl": "https://cfc.org.br/"
+    "sourceUrl": "https://cfc.org.br/",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "fluxo-de-caixa-empresarial",
@@ -128,14 +369,47 @@
     "ctaText": "A WS ajuda a organizar uma rotina de acompanhamento compatível com o tamanho e a operação da sua empresa.",
     "intro": "Saldo bancário e lucro não são a mesma coisa. O fluxo de caixa conecta o dinheiro disponível aos recebimentos e pagamentos que ainda acontecerão, revelando se a operação consegue cumprir os próximos compromissos.",
     "sections": [
-      { "title": "1. Registre o que entrou e saiu", "paragraphs": ["Classifique cada movimentação com data, valor, origem e categoria. Registros genéricos dificultam descobrir onde o dinheiro foi usado.", "Faça a conciliação com banco, cartões e caixa físico para confirmar que o controle representa a realidade."] },
-      { "title": "2. Inclua o que ainda vai vencer", "paragraphs": ["Adicione impostos, folha, fornecedores, parcelas e recebimentos previstos. Assim, a visão deixa de ser apenas histórica e passa a apoiar decisões.", "Use uma estimativa prudente para recebimentos incertos e destaque valores em atraso."] },
-      { "title": "3. Analise por períodos", "paragraphs": ["Acompanhe a semana para gerir pagamentos e o mês para avaliar tendência. Negócios sazonais também devem comparar períodos equivalentes.", "Quando houver saldo negativo projetado, aja antes: revise compras, cobre clientes e renegocie prazos."] },
-      { "title": "4. Transforme números em decisões", "paragraphs": ["Observe quais produtos, clientes ou despesas mais afetam o caixa. A análise deve levar a ações com prazo e responsável.", "Atualização frequente vale mais do que um modelo complexo abandonado depois de poucas semanas."] }
+      {
+        "title": "1. Registre o que entrou e saiu",
+        "paragraphs": [
+          "Classifique cada movimentação com data, valor, origem e categoria. Registros genéricos dificultam descobrir onde o dinheiro foi usado.",
+          "Faça a conciliação com banco, cartões e caixa físico para confirmar que o controle representa a realidade."
+        ]
+      },
+      {
+        "title": "2. Inclua o que ainda vai vencer",
+        "paragraphs": [
+          "Adicione impostos, folha, fornecedores, parcelas e recebimentos previstos. Assim, a visão deixa de ser apenas histórica e passa a apoiar decisões.",
+          "Use uma estimativa prudente para recebimentos incertos e destaque valores em atraso."
+        ]
+      },
+      {
+        "title": "3. Analise por períodos",
+        "paragraphs": [
+          "Acompanhe a semana para gerir pagamentos e o mês para avaliar tendência. Negócios sazonais também devem comparar períodos equivalentes.",
+          "Quando houver saldo negativo projetado, aja antes: revise compras, cobre clientes e renegocie prazos."
+        ]
+      },
+      {
+        "title": "4. Transforme números em decisões",
+        "paragraphs": [
+          "Observe quais produtos, clientes ou despesas mais afetam o caixa. A análise deve levar a ações com prazo e responsável.",
+          "Atualização frequente vale mais do que um modelo complexo abandonado depois de poucas semanas."
+        ]
+      }
     ],
-    "checklist": ["Movimentações classificadas", "Banco e controle conciliados", "Contas futuras lançadas", "Inadimplência destacada", "Projeção revisada toda semana"],
+    "checklist": [
+      "Movimentações classificadas",
+      "Banco e controle conciliados",
+      "Contas futuras lançadas",
+      "Inadimplência destacada",
+      "Projeção revisada toda semana"
+    ],
     "sourceLabel": "Sebrae — Fluxo de caixa",
-    "sourceUrl": "https://sebrae.com.br/sites/PortalSebrae/artigos/fluxo-de-caixa-o-que-e-e-como-implantar"
+    "sourceUrl": "https://sebrae.com.br/sites/PortalSebrae/artigos/fluxo-de-caixa-o-que-e-e-como-implantar",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "pro-labore-e-distribuicao-de-lucros",
@@ -151,14 +425,47 @@
     "ctaText": "A WS ajuda a estruturar registros, periodicidade e documentação conforme a realidade financeira e societária da empresa.",
     "intro": "Misturar retirada, salário e lucro deixa o caixa confuso e dificulta avaliar o resultado real. Separar cada conceito ajuda a empresa a remunerar os sócios sem perder previsibilidade.",
     "sections": [
-      { "title": "1. O que é pró-labore", "paragraphs": ["Pró-labore é a remuneração do sócio pelo trabalho que exerce na empresa. Ele deve ser definido de forma compatível com as funções e registrado corretamente.", "O valor e os recolhimentos precisam ser avaliados conforme o contexto da empresa e a legislação aplicável."] },
-      { "title": "2. O que é distribuição de lucros", "paragraphs": ["A distribuição depende de resultado apurado e de registros contábeis que sustentem a decisão. Não é simplesmente retirar o dinheiro disponível na conta.", "Antes de distribuir, preserve recursos para impostos, folha, fornecedores, investimentos e capital de giro."] },
-      { "title": "3. Crie uma política de retirada", "paragraphs": ["Defina datas, valores e critérios, evitando transferências aleatórias para despesas pessoais. Isso melhora a disciplina dos sócios e a leitura do caixa.", "Registre decisões societárias quando necessário e mantenha comprovantes vinculados à finalidade correta."] },
-      { "title": "4. Revise ao longo do ano", "paragraphs": ["Mudanças em faturamento, funções ou necessidades de caixa podem exigir ajustes. Faça revisões periódicas com apoio contábil.", "O objetivo é equilibrar remuneração dos sócios, capacidade financeira e documentação consistente."] }
+      {
+        "title": "1. O que é pró-labore",
+        "paragraphs": [
+          "Pró-labore é a remuneração do sócio pelo trabalho que exerce na empresa. Ele deve ser definido de forma compatível com as funções e registrado corretamente.",
+          "O valor e os recolhimentos precisam ser avaliados conforme o contexto da empresa e a legislação aplicável."
+        ]
+      },
+      {
+        "title": "2. O que é distribuição de lucros",
+        "paragraphs": [
+          "A distribuição depende de resultado apurado e de registros contábeis que sustentem a decisão. Não é simplesmente retirar o dinheiro disponível na conta.",
+          "Antes de distribuir, preserve recursos para impostos, folha, fornecedores, investimentos e capital de giro."
+        ]
+      },
+      {
+        "title": "3. Crie uma política de retirada",
+        "paragraphs": [
+          "Defina datas, valores e critérios, evitando transferências aleatórias para despesas pessoais. Isso melhora a disciplina dos sócios e a leitura do caixa.",
+          "Registre decisões societárias quando necessário e mantenha comprovantes vinculados à finalidade correta."
+        ]
+      },
+      {
+        "title": "4. Revise ao longo do ano",
+        "paragraphs": [
+          "Mudanças em faturamento, funções ou necessidades de caixa podem exigir ajustes. Faça revisões periódicas com apoio contábil.",
+          "O objetivo é equilibrar remuneração dos sócios, capacidade financeira e documentação consistente."
+        ]
+      }
     ],
-    "checklist": ["Funções dos sócios definidas", "Pró-labore registrado", "Resultado contábil acompanhado", "Capital de giro preservado", "Retiradas pessoais separadas da empresa"],
+    "checklist": [
+      "Funções dos sócios definidas",
+      "Pró-labore registrado",
+      "Resultado contábil acompanhado",
+      "Capital de giro preservado",
+      "Retiradas pessoais separadas da empresa"
+    ],
     "sourceLabel": "Receita Federal — Contribuições previdenciárias",
-    "sourceUrl": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/declaracoes-e-demonstrativos/dctfweb"
+    "sourceUrl": "https://www.gov.br/receitafederal/pt-br/assuntos/orientacao-tributaria/declaracoes-e-demonstrativos/dctfweb",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "regime-tributario-simples-presumido-real",
@@ -174,14 +481,47 @@
     "ctaText": "A WS avalia faturamento, margem, folha, atividade e operação para simular caminhos antes da escolha do regime.",
     "intro": "Não existe um regime tributário melhor para todas as empresas. A escolha depende da atividade, faturamento, margem, folha, créditos e forma de operação — e precisa ser refeita quando o negócio muda.",
     "sections": [
-      { "title": "1. Reúna os dados certos", "paragraphs": ["Comece com faturamento por atividade, despesas, margem, folha, compras e operações entre estados ou municípios. Sem esses dados, a comparação vira apenas uma estimativa.", "Use números recentes e considere mudanças previstas para o próximo ano."] },
-      { "title": "2. Entenda o Simples Nacional", "paragraphs": ["O Simples reúne tributos em uma guia, mas alíquotas, anexos e permissões variam. Folha e tipo de serviço podem alterar significativamente o resultado.", "A simplicidade operacional é uma vantagem, porém deve ser comparada ao custo efetivo."] },
-      { "title": "3. Compare Presumido e Real", "paragraphs": ["No Lucro Presumido, a base segue percentuais definidos para cada atividade. No Lucro Real, o resultado contábil e os ajustes fiscais ganham papel central.", "Margem, créditos e estrutura de custos podem mudar qual cenário é mais adequado."] },
-      { "title": "4. Decida com simulação", "paragraphs": ["Compare carga tributária, obrigações e impacto no caixa em mais de um cenário. Registre as premissas usadas.", "Revise a escolha sempre que houver crescimento relevante, nova atividade ou mudança na operação."] }
+      {
+        "title": "1. Reúna os dados certos",
+        "paragraphs": [
+          "Comece com faturamento por atividade, despesas, margem, folha, compras e operações entre estados ou municípios. Sem esses dados, a comparação vira apenas uma estimativa.",
+          "Use números recentes e considere mudanças previstas para o próximo ano."
+        ]
+      },
+      {
+        "title": "2. Entenda o Simples Nacional",
+        "paragraphs": [
+          "O Simples reúne tributos em uma guia, mas alíquotas, anexos e permissões variam. Folha e tipo de serviço podem alterar significativamente o resultado.",
+          "A simplicidade operacional é uma vantagem, porém deve ser comparada ao custo efetivo."
+        ]
+      },
+      {
+        "title": "3. Compare Presumido e Real",
+        "paragraphs": [
+          "No Lucro Presumido, a base segue percentuais definidos para cada atividade. No Lucro Real, o resultado contábil e os ajustes fiscais ganham papel central.",
+          "Margem, créditos e estrutura de custos podem mudar qual cenário é mais adequado."
+        ]
+      },
+      {
+        "title": "4. Decida com simulação",
+        "paragraphs": [
+          "Compare carga tributária, obrigações e impacto no caixa em mais de um cenário. Registre as premissas usadas.",
+          "Revise a escolha sempre que houver crescimento relevante, nova atividade ou mudança na operação."
+        ]
+      }
     ],
-    "checklist": ["Faturamento por atividade levantado", "Margem e folha conferidas", "Operações especiais identificadas", "Três regimes simulados quando aplicáveis", "Premissas documentadas"],
+    "checklist": [
+      "Faturamento por atividade levantado",
+      "Margem e folha conferidas",
+      "Operações especiais identificadas",
+      "Três regimes simulados quando aplicáveis",
+      "Premissas documentadas"
+    ],
     "sourceLabel": "Receita Federal — Simples Nacional",
-    "sourceUrl": "https://www8.receita.fazenda.gov.br/SimplesNacional/"
+    "sourceUrl": "https://www8.receita.fazenda.gov.br/SimplesNacional/",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   },
   {
     "slug": "quando-emitir-nota-fiscal",
@@ -197,13 +537,46 @@
     "ctaText": "Conheça o Emissor WS e centralize cadastros, emissão e acompanhamento em um ambiente pensado para a rotina da empresa.",
     "intro": "Emitir corretamente começa antes de clicar em enviar. A empresa precisa saber qual documento usar, manter cadastros consistentes e conferir os dados da operação para evitar cancelamentos e correções.",
     "sections": [
-      { "title": "1. Identifique a operação", "paragraphs": ["Venda de mercadoria, prestação de serviço e transporte podem exigir documentos diferentes. Município, estado e tipo de cliente também influenciam o preenchimento.", "Valide a operação com orientação fiscal antes de transformar um preenchimento incorreto em rotina."] },
-      { "title": "2. Prepare cadastros e certificado", "paragraphs": ["Mantenha dados da empresa, clientes, produtos, serviços e tributos atualizados. Quando aplicável, proteja o certificado digital e controle quem pode utilizá-lo.", "Cadastros padronizados reduzem digitação repetida e erros em operações recorrentes."] },
-      { "title": "3. Confira antes de transmitir", "paragraphs": ["Revise destinatário, valores, itens, impostos, datas e natureza da operação. Uma conferência curta costuma custar menos do que corrigir um documento autorizado.", "Depois do envio, acompanhe o retorno do órgão autorizador e guarde XML e representação do documento."] },
-      { "title": "4. Crie uma rotina de acompanhamento", "paragraphs": ["Defina responsáveis por emissão, cancelamento, inutilização e envio ao cliente. Centralize o histórico para facilitar consultas.", "Relacione documentos emitidos ao movimento financeiro e compartilhe as informações necessárias com a contabilidade."] }
+      {
+        "title": "1. Identifique a operação",
+        "paragraphs": [
+          "Venda de mercadoria, prestação de serviço e transporte podem exigir documentos diferentes. Município, estado e tipo de cliente também influenciam o preenchimento.",
+          "Valide a operação com orientação fiscal antes de transformar um preenchimento incorreto em rotina."
+        ]
+      },
+      {
+        "title": "2. Prepare cadastros e certificado",
+        "paragraphs": [
+          "Mantenha dados da empresa, clientes, produtos, serviços e tributos atualizados. Quando aplicável, proteja o certificado digital e controle quem pode utilizá-lo.",
+          "Cadastros padronizados reduzem digitação repetida e erros em operações recorrentes."
+        ]
+      },
+      {
+        "title": "3. Confira antes de transmitir",
+        "paragraphs": [
+          "Revise destinatário, valores, itens, impostos, datas e natureza da operação. Uma conferência curta costuma custar menos do que corrigir um documento autorizado.",
+          "Depois do envio, acompanhe o retorno do órgão autorizador e guarde XML e representação do documento."
+        ]
+      },
+      {
+        "title": "4. Crie uma rotina de acompanhamento",
+        "paragraphs": [
+          "Defina responsáveis por emissão, cancelamento, inutilização e envio ao cliente. Centralize o histórico para facilitar consultas.",
+          "Relacione documentos emitidos ao movimento financeiro e compartilhe as informações necessárias com a contabilidade."
+        ]
+      }
     ],
-    "checklist": ["Tipo de documento confirmado", "Cadastros revisados", "Certificado protegido", "Dados conferidos antes do envio", "XML e histórico organizados"],
+    "checklist": [
+      "Tipo de documento confirmado",
+      "Cadastros revisados",
+      "Certificado protegido",
+      "Dados conferidos antes do envio",
+      "XML e histórico organizados"
+    ],
     "sourceLabel": "Portal Nacional da Nota Fiscal Eletrônica",
-    "sourceUrl": "https://www.nfe.fazenda.gov.br/portal/principal.aspx"
+    "sourceUrl": "https://www.nfe.fazenda.gov.br/portal/principal.aspx",
+    "publishedAt": "2026-09-08",
+    "ctaHref": "https://wa.me/5582999324884",
+    "ctaLabel": "Conversar com um especialista"
   }
 ]

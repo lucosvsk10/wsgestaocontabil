@@ -45,6 +45,33 @@ import { WHATSAPP_AJUDA_ESCALA, WS_INSTAGRAM, whatsappCom } from '@/lib/escala/c
 import '../styles/public-content.css';
 import '../styles/escala-generator.css';
 
+const PERGUNTAS = [
+  {
+    q: 'A escala 6x1 acabou mesmo?',
+    r: 'Sim. A Emenda Constitucional 141, publicada em 16/10/2026, garantiu 2 dias de repouso remunerado por semana. A regra vale desde 16/12/2026 para os contratos de trabalho, inclusive os que já existiam.',
+  },
+  {
+    q: 'As duas folgas precisam ser no sábado e no domingo?',
+    r: 'Não. As folgas podem cair em outros dias e não precisam ser seguidas. Uma delas deve ser, de preferência, no domingo. No comércio, a folga precisa cair no domingo pelo menos uma vez a cada 3 semanas; nas demais atividades, a cada 4.',
+  },
+  {
+    q: 'Quantas horas por dia o funcionário pode trabalhar?',
+    r: 'Até 42 horas por semana desde 16/12/2026. Em 5 dias, isso dá 8h24 por dia. Uma decisão liminar do STF, de 12/11/2026, permite esses 24 minutos sem hora extra até 15/12/2027, mesmo sem acordo coletivo. A decisão é provisória, então confirme com seu contador. A partir de 16/12/2027 o limite é de 40 horas, 8 horas por dia.',
+  },
+  {
+    q: 'Posso diminuir o salário por causa da jornada menor?',
+    r: 'Não. A emenda proíbe qualquer redução de salário, nominal ou proporcional, inclusive do piso da categoria.',
+  },
+  {
+    q: 'Minha empresa abre de segunda a sábado. Como fecho a escala?',
+    r: 'Revezando as folgas: cada pessoa folga 2 dias, em dias diferentes dos colegas, para nunca faltar gente. O gerador acima distribui as folgas sozinho e mostra quantas pessoas trabalham em cada dia.',
+  },
+  {
+    q: 'O gerador é grátis mesmo?',
+    r: 'Sim, é grátis e sem cadastro. Você coloca a equipe, os dias e o horário, ajusta as folgas e baixa o PDF pronto para imprimir e assinar.',
+  },
+];
+
 const DOC_WIDTH = 1123; // A4 deitado a 96 dpi
 
 const ETAPAS = ['Equipe', 'Dias', 'Horário', 'Nomes', 'Pronto'] as const;
@@ -569,7 +596,7 @@ export default function EscalaGeneratorPage() {
 
       <main className="ez-main" onKeyDown={aoTeclar}>
         <div className="ez-topo ez-noprint" ref={topoRef}>
-          <span className="ez-sobre">ESCALA 5X2 GRÁTIS · SEM CADASTRO</span>
+          <h1 className="ez-sobre">Gerador de escala 5x2 grátis · sem cadastro</h1>
           <ol className="ez-trilha" aria-label="Etapas">
             {ETAPAS.map((t, i) => (
               <li key={t} className={`${i === etapa ? 'is-atual' : ''}${i < etapa ? ' is-feito' : ''}`}>
@@ -588,9 +615,9 @@ export default function EscalaGeneratorPage() {
         <section className={`ez-palco-etapa ez-noprint is-${direcao}`} key={etapa} aria-live="polite">
           {etapa === 0 && (
             <div className="ez-pergunta">
-              <h1>
+              <h2>
                 Quantas pessoas <em>trabalham</em> na sua empresa?
-              </h1>
+              </h2>
               <p className="ez-ajuda-texto">Conte todo mundo que vai entrar na escala. Dá para mudar depois.</p>
               <div className="ez-contador-grande">
                 <button type="button" aria-label="Menos uma pessoa" onClick={() => definirPessoas(n - 1)} disabled={n <= 1}>
@@ -620,9 +647,9 @@ export default function EscalaGeneratorPage() {
 
           {etapa === 1 && (
             <div className="ez-pergunta">
-              <h1>
+              <h2>
                 Em que dias a empresa <em>abre</em>?
-              </h1>
+              </h2>
               <p className="ez-ajuda-texto">Escolha um jeito pronto ou toque nos dias.</p>
               <div className="ez-opcoes">
                 {ABERTURAS.map((a) => (
@@ -654,9 +681,9 @@ export default function EscalaGeneratorPage() {
 
           {etapa === 2 && (
             <div className="ez-pergunta">
-              <h1>
+              <h2>
                 Que horas <em>começa e termina</em> o expediente?
-              </h1>
+              </h2>
               <p className="ez-ajuda-texto">Já conta 1 hora de almoço. Com a lei nova, são até 42 horas por semana.</p>
               <div className="ez-opcoes">
                 {HORARIOS.map((h, i) => (
@@ -713,9 +740,9 @@ export default function EscalaGeneratorPage() {
 
           {etapa === 3 && (
             <div className="ez-pergunta">
-              <h1>
+              <h2>
                 Como se <em>chamam</em>?
-              </h1>
+              </h2>
               <p className="ez-ajuda-texto">Escreva os nomes. A função é opcional. Se tiver a lista pronta, puxe de uma vez:</p>
               <Importador onAplicar={aplicarImportados} />
               <ol className="ez-nomes">
@@ -746,9 +773,9 @@ export default function EscalaGeneratorPage() {
                   <path d="M15 27 l7 7 l15 -16" />
                 </svg>
                 <div>
-                  <h1>
+                  <h2>
                     Sua escala está <em>pronta</em>.
-                  </h1>
+                  </h2>
                   <p className="ez-ajuda-texto">Toque num dia para trocar a folga. Em amarelo, quem está de folga.</p>
                 </div>
               </div>
@@ -839,7 +866,7 @@ export default function EscalaGeneratorPage() {
             </div>
           )}
           {etapa === 4 && (
-            <div className="ez-navegar">
+            <div className="ez-navegar is-solto">
               <button type="button" className="ez-btn is-linha" onClick={() => irPara(3)}>
                 <ArrowLeft /> Mudar respostas
               </button>
@@ -855,6 +882,33 @@ export default function EscalaGeneratorPage() {
                 <Documento doc={doc} onToggle={alternar} onField={mudar} onFuncionario={mudarFunc} />
               </div>
             </div>
+          </div>
+        </section>
+        <section className="ez-saiba ez-noprint" aria-labelledby="ez-saiba-titulo">
+          <div className="ez-saiba-cab">
+            <span className="ez-sobre">ENTENDA A MUDANÇA</span>
+            <h2 id="ez-saiba-titulo">Escala 5x2: o que mudou com o <em>fim da 6x1</em></h2>
+            <p>
+              A Emenda Constitucional 141/2026 acabou com a escala 6x1. Desde 16 de dezembro de 2026, todo funcionário tem
+              2 folgas remuneradas por semana e a jornada máxima caiu para 42 horas. Em dezembro de 2027 ela cai para 40 horas.
+            </p>
+          </div>
+          <ul className="ez-saiba-numeros">
+            <li><strong>2</strong><span>folgas remuneradas por semana, uma de preferência no domingo</span></li>
+            <li><strong>42h</strong><span>de jornada máxima por semana desde 16/12/2026, ou 8h24 em 5 dias</span></li>
+            <li><strong>40h</strong><span>a partir de 16/12/2027, sem redução de salário</span></li>
+          </ul>
+          <div className="ez-faq">
+            {PERGUNTAS.map((p) => (
+              <details key={p.q}>
+                <summary>{p.q}<Plus aria-hidden /></summary>
+                <p>{p.r}</p>
+              </details>
+            ))}
+          </div>
+          <div className="ez-saiba-links">
+            <a className="ez-btn is-linha" href="/guias/escala-5x2-fim-da-6x1-o-que-muda">Ler o guia completo da escala 5x2 <ArrowRight /></a>
+            <a className="ez-texto-btn" href={WHATSAPP_AJUDA_ESCALA} target="_blank" rel="noreferrer">Prefere que a WS faça a escala e a folha? Fale com a gente</a>
           </div>
         </section>
       </main>

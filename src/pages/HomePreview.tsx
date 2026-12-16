@@ -220,7 +220,7 @@ const HomePreview = () => {
 
   return (
     <div className="home-preview">
-      <SiteNavbar naHome />
+      <SiteNavbar naHome faixa />
 
       <main>
         <section id="inicio" className="preview-hero preview-section">

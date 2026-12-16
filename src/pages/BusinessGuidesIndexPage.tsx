@@ -10,8 +10,8 @@ const BusinessGuidesIndexPage = () => {
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }); }, []);
   return <div className="public-page guides-index-page" style={{background:'#020b1b'}}>
     <header className="guide-header">
-      <Link to="/home-preview" className="guide-brand"><img src="/assets/ws-logo.png" alt="WS Gestão Contábil" /></Link>
-      <nav><Link to="/home-preview">Início</Link><Link to="/guias">Guias</Link><Link to="/login">Login</Link></nav>
+      <Link to="/" className="guide-brand"><img src="/assets/ws-logo.png" alt="WS Gestão Contábil" /></Link>
+      <nav><Link to="/">Início</Link><Link to="/escala-5x2">Escala 5x2 grátis</Link><Link to="/guias">Guias</Link><Link to="/login">Login</Link></nav>
     </header>
     <main className="guides-index-main">
       <header className="guides-index-hero">
