@@ -61,3 +61,8 @@
 @media (max-width: 760px) {
   .home-preview:has(.ws-faixa) .preview-hero { margin-top: 46px; }
 }
+
+/* Navbar que se esconde sozinha (gerador de escala) */
+.preview-navbar-wrap.ws-nav-auto { transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease; translate: 0 0; }
+.preview-navbar-wrap.ws-nav-auto.is-oculta { translate: 0 calc(-100% - 70px); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .preview-navbar-wrap.ws-nav-auto { transition: opacity 0.2s ease; } }
